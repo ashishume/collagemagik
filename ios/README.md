@@ -154,7 +154,12 @@ as a layer and stamped on each frame). Captions always fit: long text wraps, let
 and the whole caption is kept inside the design.
 
 The bottom dock has Media, Layout, Style, Text and (collage only) Video, which holds the Timeline and Sound tools. Picture tools
-open by themselves while a picture is selected.
+open by themselves while a picture is selected. A tap on another picture, caption,
+sticker or print selects it straight away (one tap, not one to clear and one to pick), and a tap on empty space clears the
+selection. Press and hold any picture to pick it up and drop it on another to swap them, whether or not another picture is
+selected. After pictures are added, the editor lands on the timeline when a video was placed, except in a motion design,
+which stays on its scenes (the Timeline button under the preview is one tap away). The Layout panel's header shortens
+itself ("Photos: 5 · Slides: 4") rather than cutting off the count.
 
 ## New in 1.0.3
 

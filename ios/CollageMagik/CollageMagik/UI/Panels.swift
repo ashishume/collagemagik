@@ -208,20 +208,31 @@ struct LayoutPanel: View {
                 if carousel {
                     // nobody picks the slide count: it follows the pictures and the style
                     let photos = store.project.cellCount, slides = store.project.slides
-                    Label(String(localized: "Photos: \(photos) · Slides added for you: \(slides)"), systemImage: "rectangle.split.3x1")
-                        .font(.caption.weight(.medium))
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
+                    // the slide count is the point: shorten the sentence rather than cut the number off
+                    ViewThatFits(in: .horizontal) {
+                        Label(String(localized: "Photos: \(photos) · Slides added for you: \(slides)"), systemImage: "rectangle.split.3x1")
+                        Label(String(localized: "Photos: \(photos) · Slides: \(slides)"), systemImage: "rectangle.split.3x1")
+                    }
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                     Spacer(minLength: 0)
                 } else {
                     // nobody picks the cell count either: one cell per picture, and the layouts follow
                     let photos = store.project.cells.filter { $0.mediaId != nil }.count
-                    Label(
-                        photos == 0 ? String(localized: "Add photos and up to \(maxVideos) videos, the layouts fit how many you add")
-                            : String(localized: "Pictures: \(photos) · Up to \(maxCells) fit in a collage"),
-                        systemImage: "info.circle"
-                    )
+                    ViewThatFits(in: .horizontal) {
+                        Label(
+                            photos == 0 ? String(localized: "Add photos and up to \(maxVideos) videos, the layouts fit how many you add")
+                                : String(localized: "Pictures: \(photos) · Up to \(maxCells) fit in a collage"),
+                            systemImage: "info.circle"
+                        )
+                        Label(
+                            photos == 0 ? String(localized: "Add photos and up to \(maxVideos) videos, the layouts fit how many you add")
+                                : String(localized: "Pictures: \(photos) of \(maxCells)"),
+                            systemImage: "info.circle"
+                        )
+                    }
                     .font(.caption.weight(.medium))
                     .foregroundStyle(.secondary)
                     .lineLimit(1)

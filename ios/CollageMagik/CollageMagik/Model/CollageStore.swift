@@ -427,8 +427,9 @@ final class CollageStore {
         // under it can leave the dock showing the old tab.
         if !replacing, added > 0 {
             if added >= 2 || activeTemplate != nil { tab = .layout }
-            // closing the timeline then comes back to the layout, not the tray
-            if hasPlacedVideo { openVideo(.timeline) }
+            // closing the timeline then comes back to the layout, not the tray. A motion design stays on its scenes:
+            // they are what the person just chose, and the timeline is one tap away under the preview.
+            if hasPlacedVideo && !project.isMotion { openVideo(.timeline) }
         }
         warmPreviews()
         playback.projectChanged()

@@ -751,8 +751,9 @@ struct StageView: View {
     }
 
     // Editing rule: only the selected thing (a caption, a photo on top, or a picture in a cell) moves, zooms or turns.
-    // Nothing is picked up by accident: a drag, pinch or twist with nothing selected leaves every layer alone, and a
-    // tap outside the selected thing only clears the selection (it doesn't select or change what is underneath).
+    // Nothing is picked up by accident: a drag, pinch or twist with nothing selected leaves every layer alone. A tap
+    // outside the selected thing moves the selection to what is under the finger (it never moves or changes it), so
+    // going from one picture to the next is one tap; a tap on empty space clears the selection.
 
     /// Whatever is selected, and whether a touch at `p` is on it.
     private func onSelection(_ p: CGPoint, _ size: CGSize) -> Bool {
@@ -791,13 +792,14 @@ struct StageView: View {
                 } else if let s = store.selectedCell, store.project.cells.indices.contains(s), store.project.cells[s].mediaId == nil {
                     store.openAdd(cell: s)
                 }
-            } else {
-                withAnimation(.smooth) { store.deselectAll() }
-                UISelectionFeedbackGenerator().selectionChanged()
+                return
             }
-            return
+            // a tap elsewhere moves the selection to what is under the finger (one tap, not two); on empty space it
+            // just clears the selection
+            withAnimation(.smooth) { store.deselectAll() }
+            UISelectionFeedbackGenerator().selectionChanged()
         }
-        // Nothing selected: select the top-most thing under the finger (captions, then photos on top, then cells).
+        // Select the top-most thing under the finger (captions, then photos on top, then cells).
         if let c = captionAt(p, size) {
             store.selectCaption(c.id)
         } else if let st = stickerAt(p, size) {
@@ -1060,14 +1062,14 @@ struct StageView: View {
         store.setCellView(pinchCell) { $0.zoom = clamp(pinchBase * Double(scale), 1, 4) }
     }
 
-    /// Press and hold a picture to pick it up and drop it on another cell. Only the selected picture can be picked up,
-    /// or any picture while nothing is selected (and no caption or photo on top is in the way).
+    /// Press and hold a picture to pick it up and drop it on another cell. Any picture can be picked up (it becomes the
+    /// selected one), as long as no caption or photo on top is in the way.
     private func liftBegin(_ p: CGPoint, _ size: CGSize) {
         guard store.selectedCaption == nil, store.selectedOverlay == nil, store.selectedSticker == nil else { return }
         guard captionAt(p, size) == nil, overlayAt(p, size) == nil, stickerAt(p, size) == nil else { return }
         let cell = cellAt(p, size)
         guard cell >= 0, store.swapFrom == nil, store.project.cells[cell].mediaId != nil else { return }
-        if let s = store.selectedCell, s != cell { return }
+        // any picture can be picked up, also while another one is selected: holding it selects it
         selectAndOpen(cell)
         UIImpactFeedbackGenerator(style: .rigid).impactOccurred()
         lift = Lift(from: cell, point: p, over: -1)

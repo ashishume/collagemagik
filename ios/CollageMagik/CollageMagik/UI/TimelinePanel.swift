@@ -102,15 +102,25 @@ struct TimelinePanel: View {
                 .font(.caption.monospacedDigit())
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
-                .minimumScaleFactor(0.7)
+                .fixedSize()
+                .layoutPriority(1)
             Spacer(minLength: 0)
             GlassEffectContainer(spacing: 6) {
                 HStack(spacing: 6) {
-                    ChipButton(title: String(localized: "Split"), symbol: "scissors") { store.splitAtPlayhead() }
-                        .fixedSize()
-                    ChipButton(title: String(localized: "Part"), symbol: "film.stack") { store.openChoosePart() }
-                        .fixedSize()
-                        .accessibilityLabel(String(localized: "Choose part of the clip"))
+                    // the time must stay readable: on a narrow screen Split and Part drop their words
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 6) {
+                            ChipButton(title: String(localized: "Split"), symbol: "scissors") { store.splitAtPlayhead() }
+                                .fixedSize()
+                            ChipButton(title: String(localized: "Part"), symbol: "film.stack") { store.openChoosePart() }
+                                .fixedSize()
+                                .accessibilityLabel(String(localized: "Choose part of the clip"))
+                        }
+                        HStack(spacing: 6) {
+                            GlassIconButton(symbol: "scissors", label: String(localized: "Split"), size: 30) { store.splitAtPlayhead() }
+                            GlassIconButton(symbol: "film.stack", label: String(localized: "Choose part of the clip"), size: 30) { store.openChoosePart() }
+                        }
+                    }
                     Menu {
                         ForEach(clipSpeeds.reversed(), id: \.self) { sp in
                             Button { withAnimation(.smooth) { store.setClipSpeed(sp) } } label: {

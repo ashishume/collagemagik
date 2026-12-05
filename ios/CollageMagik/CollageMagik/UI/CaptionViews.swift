@@ -339,16 +339,22 @@ struct CaptionEditor: View {
                 .onTapGesture { store.finishEditingCaption() }
 
             VStack(spacing: 10) {
-                HStack {
-                    CaptionFormatRow(caption: c, size: 32) { patch in store.updateCaption(id, patch) }
-                    Spacer()
-                    Text(String(localized: "\(c.text.count)/\(maxCaptionLength)"))
-                        .font(.caption.monospacedDigit())
-                        .foregroundStyle(.secondary)
-                        .opacity(c.text.count > maxCaptionLength - 30 ? 1 : 0)
+                // the format buttons scroll sideways so Done always stays whole on screen, also on a narrow phone
+                HStack(spacing: 8) {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        CaptionFormatRow(caption: c, size: 32) { patch in store.updateCaption(id, patch) }
+                            .padding(.vertical, 2)
+                    }
+                    if c.text.count > maxCaptionLength - 30 {
+                        Text(String(localized: "\(c.text.count)/\(maxCaptionLength)"))
+                            .font(.caption.monospacedDigit())
+                            .foregroundStyle(.secondary)
+                            .fixedSize()
+                    }
                     Button(String(localized: "Done")) { store.finishEditingCaption() }
                         .font(.headline)
                         .buttonStyle(.glassProminent)
+                        .fixedSize()
                 }
                 .padding(.horizontal, 16)
 
