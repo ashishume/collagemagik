@@ -9,6 +9,8 @@ import UserMessagingPlatform
 /// * One full-screen ad after an export finishes, **before** the result is shown, so it never interrupts editing.
 /// * At first launch: Google's consent message (UMP; in the EU/UK no ad is requested until the person has answered it), then
 ///   Apple's tracking question, then the SDK starts.
+/// * People with Pro get no ads and no prompts, but install tracking and `UsageEvents` still start for them, once the consent
+///   state allows it and they have answered Apple's tracking question, so campaigns are also judged on people who paid.
 /// * Before the first full-screen ad, a short thank-you note explains that ads keep the app alive.
 /// * Photos, videos, music and collages are never given to the ad SDK.
 @MainActor
@@ -41,7 +43,7 @@ final class GoogleAdsManager: NSObject {
     /// Call once at launch, in Google's recommended order: Google's consent message if needed (EU/UK), then Apple's tracking
     /// question (first launch only), then the SDK. Asking at launch means everyone sees the tracking question, App Review included.
     func appDidLaunch() {
-        guard isEnabled, !started else { return }
+        guard AdsSwitch.useGoogle, !started else { return }
         let params = RequestParameters()
         #if DEBUG
         if ProcessInfo.processInfo.environment["CM_CONSENT_EEA"] == "1" {
@@ -56,9 +58,10 @@ final class GoogleAdsManager: NSObject {
             Task { @MainActor in
                 guard let self else { return }
                 if let error { NSLog("CM_GADS consent info failed: %@", error.localizedDescription) }
-                await self.presentConsentFormIfRequired()
+                // The consent form and the tracking question are about ads: never put them in front of someone with Pro.
+                if self.isEnabled { await self.presentConsentFormIfRequired() }
                 self.refreshPrivacyStatus()
-                await self.requestTrackingIfNeeded()
+                if self.isEnabled { await self.requestTrackingIfNeeded() }
                 self.startIfAllowed()
             }
         }
@@ -91,10 +94,16 @@ final class GoogleAdsManager: NSObject {
     }
 
     private func startIfAllowed() {
-        guard isEnabled, !started, ConsentInformation.shared.canRequestAds else { return }
+        guard ConsentInformation.shared.canRequestAds else { return }
+        // Tracking starts with or without Pro (both are safe to call again); only the ads are switched off by Pro.
+        // Never before Apple's tracking question has been answered (App Review 5.1.2): someone with Pro isn't asked here,
+        // so if they never answered it, nothing starts for them.
+        if ATTrackingManager.trackingAuthorizationStatus != .notDetermined {
+            InstallTracking.startIfAllowed() // counts the install for Google Ads campaigns (no-op until Firebase is set up)
+            MetaInstallTracking.startIfAllowed() // counts the install for Meta app install campaigns
+        }
+        guard isEnabled, !started else { return }
         started = true
-        InstallTracking.startIfAllowed() // counts the install for Google Ads campaigns (no-op until Firebase is set up)
-        MetaInstallTracking.startIfAllowed() // counts the install for Meta app install campaigns
         MobileAds.shared.start { [weak self] _ in
             Task { @MainActor in
                 NSLog("CM_GADS sdk started")

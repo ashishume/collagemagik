@@ -129,6 +129,10 @@ struct AboutSheet: View {
                     } footer: {
                         Text(String(localized: "A small banner sits above the tool bar, and one full-screen ad appears after you export. Ads never cover your collage while you edit."))
                     }
+                } else if gads.privacyOptionsRequired {
+                    Section {
+                        Button { gads.presentPrivacyOptions() } label: { Label(String(localized: "Ad privacy choices"), systemImage: "slider.horizontal.3") }
+                    }
                 }
 
                 Section(String(localized: "Legal & help")) {

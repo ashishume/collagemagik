@@ -11,7 +11,7 @@ import Foundation
 /// * Off until `GoogleService-Info.plist` (from the Firebase console) is added to the `CollageMagik/` folder. Without the file
 ///   nothing starts and nothing is sent, so the app is safe to ship before Firebase is set up.
 /// * Starts only after the same consent step as the ads (`GoogleAdsManager.startIfAllowed`): in the EU/UK after the person has
-///   answered Google's consent form, elsewhere right after Apple's tracking question.
+///   answered Google's consent form, elsewhere right after Apple's tracking question. It starts for people with Pro too.
 /// * Photos, videos, music and collages are never given to the SDK. The app's own few events are all in `UsageEvents`.
 /// * Debug builds stay silent (so simulator runs don't count as installs). `CM_ANALYTICS=1` turns it on for testing.
 @MainActor

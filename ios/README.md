@@ -2,7 +2,7 @@
 
 Native SwiftUI port of the web app, built for iOS 26+ with Liquid Glass. Apple ID `6832640005`, bundle ID
 `com.axpo.collagemagik`. On the home screen and inside the app it is **Collage Magic** (renamed from "Insta Collage", since "Insta" is a term
-Meta treats as its brand). Current version: **1.0.6 (build 3)**.
+Meta treats as its brand). Current version: **1.0.7 (build 4)**.
 
 **App Store listing to set with the next version** (App Store Connect → the app → the new version → App Information):
 Name **Collage Magic**, Subtitle **Collage Maker & Editor**. The live listing still says "Insta Collage Maker & Editor" until
@@ -194,7 +194,8 @@ most once a week. Restore purchases is on the Pro page and in About & Privacy.
 Google Ads counts an install when the app reports a `first_open` event. `Ads/InstallTracking.swift` starts **Google Analytics
 for Firebase**, which sends it automatically. It stays off until the Firebase config file
 is added, so nothing is sent today. It starts at the same point as the ads (after Google's consent form in the EU/UK, after
-Apple's tracking question elsewhere), and Debug builds stay silent (`CM_ANALYTICS=1` turns it on for testing). Apple's
+Apple's tracking question elsewhere). People with Pro see no ads or prompts, but tracking and the events below still
+start for them. Nothing starts until Apple's tracking question has been answered. Debug builds stay silent (`CM_ANALYTICS=1` turns it on for testing). Apple's
 SKAdNetwork IDs in `AdInfo.plist` let Google count installs even when the person declines tracking.
 
 One-time setup:

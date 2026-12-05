@@ -61,7 +61,7 @@ struct ProPaywall: View {
             if pro.products[.yearly] == nil, let first = available.first?.plan { selected = first }
         }
         .onAppear {
-            UsageEvents.paywallViewed()
+            if !pro.isPro { UsageEvents.paywallViewed() } // someone with Pro opening their plan isn't a sales view
             withAnimation(.smooth(duration: 0.6).delay(0.1)) { appeared = true }
         }
         .onChange(of: pro.isPro) { _, now in
