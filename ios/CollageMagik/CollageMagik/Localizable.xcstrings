@@ -190574,6 +190574,16 @@
         }
       }
     },
+    "Photos: %lld · Slides: %lld" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Photos: %1$lld · Slides: %2$lld"
+          }
+        }
+      }
+    },
     "Photos: HEIC, JPEG, PNG and more." : {
       "comment" : "Machine translation draft; review in context before release.\nMachine translation draft; review in context before release.\nMachine translation draft; review in context before release.",
       "localizations" : {
@@ -194840,6 +194850,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "圖：%1$lld 張 · 最多可拼貼 %2$lld 張"
+          }
+        }
+      }
+    },
+    "Pictures: %lld of %lld" : {
+      "localizations" : {
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Pictures: %1$lld of %2$lld"
           }
         }
       }

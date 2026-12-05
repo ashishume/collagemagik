@@ -169,17 +169,20 @@ Ad unit IDs used by the app (release builds; debug builds use Google's test ads)
 ## 6. "Notes" for App Review (version page → App Review Information)
 
 ```
-Insta Collage needs no sign-in, so no demo account is needed. Everything runs on the device: photos, videos and music are never uploaded.
+Collage Magic needs no sign-in, so no demo account is needed. Everything runs on the device: photos, videos and music are never uploaded.
 
-TO TEST A COLLAGE: tap "Add" (or ••• → Add from Photos), choose 2-4 photos and/or a short video, then tap the Export button (top right) → Export video or Export picture. In the Layout tab, drag the borders between pictures to resize cells. Exports are kept in My Library (photo-stack button, top left).
-TO TEST A CAROUSEL: tap the carousel button at the top, add 4-6 photos, swipe the preview, then Export (one image per slide).
-"Save to Photos" asks for add-only photo permission. Music is optional: Video tab → Sound → Add background music (needs a video in the collage).
+The app opens on Home, with four tabs at the bottom: Collage, Carousel, Templates and Library. Settings are behind the gear (top right of Home); inside the editor the same options are in the menu (☰, top right).
 
-ADS (Google AdMob): Apple's tracking prompt appears at first launch (in the EU/UK, after Google's consent form). A small banner sits above the bottom tool bar, and one full-screen ad appears after an export finishes, before the result is shown. Before the first full-screen ad the app shows a short "Thank you for using Insta Collage" note, once. Ads are never shown while editing. If no ad is available (no fill), nothing is shown. In the EU/UK, ad choices can be changed in ••• → About & Privacy → Ad privacy choices.
+TO TEST A COLLAGE: Collage tab → "New collage", choose 2-4 photos and/or a short video. In the Layout tab, drag the borders between pictures to resize them. Tap a picture to edit it (crop, rotate, Look filters); press and hold a picture and drop it on another to swap them. The Text tab adds captions and stickers. Then tap the Export button (top right) → Export video or Export picture.
+TO TEST A MOTION TEMPLATE: Collage tab → Motion templates → pick one (for example "Party starter") and choose the photos or videos it asks for. It plays as animated scenes and exports as a video.
+TO TEST A CAROUSEL: Carousel tab → "New carousel", add 4-6 photos, swipe the preview, then Export (one image per slide).
+Drafts and exports are kept in the Library tab. "Save to Photos" asks for add-only photo permission. Music is optional: with a video in the collage, tap Timeline under the preview → Sound → Add background music.
 
-IN-APP PURCHASES: "Insta Collage Pro" (Monthly, Yearly with a 1-week free trial, Lifetime) only removes ads; every feature stays free. Open it from ••• (top right) → "Remove ads (Pro)". Restore purchases is on the Pro page and in ••• → About & Privacy.
+ADS (Google AdMob): Apple's tracking prompt appears at first launch (in the EU/UK, after Google's consent form). A small banner sits above the bottom tool bar in the editor, a few cards marked "Ad" appear among the templates, and one full-screen ad appears after an export finishes, before the result is shown. Before the first full-screen ad the app shows a short "Thank you for using Collage Magic" note, once. No full-screen ad interrupts editing. If no ad is available (no fill), nothing is shown. In the EU/UK, ad choices can be changed in About & Privacy → Ad privacy choices.
 
-Privacy, Terms, Support and "Delete all my data" are in ••• → About & Privacy.
+IN-APP PURCHASES: "Collage Magic Pro" (Monthly, Yearly with a 1-week free trial, Lifetime) only removes ads; every feature stays free. Open it from the gear on Home, or ☰ in the editor → "Remove ads (Pro)". Restore purchases is on the Pro page and in About & Privacy.
+
+Privacy, Terms, Support and "Delete all my data" are in About & Privacy (gear on Home, or ☰ in the editor).
 ```
 
 ---
