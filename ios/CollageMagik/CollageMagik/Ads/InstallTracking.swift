@@ -12,24 +12,25 @@ import Foundation
 ///   nothing starts and nothing is sent, so the app is safe to ship before Firebase is set up.
 /// * Starts only after the same consent step as the ads (`GoogleAdsManager.startIfAllowed`): in the EU/UK after the person has
 ///   answered Google's consent form, elsewhere right after Apple's tracking question.
-/// * Photos, videos, music and collages are never given to the SDK, and the app logs no custom events of its own.
+/// * Photos, videos, music and collages are never given to the SDK. The app's own few events are all in `UsageEvents`.
 /// * Debug builds stay silent (so simulator runs don't count as installs). `CM_ANALYTICS=1` turns it on for testing.
 @MainActor
 enum InstallTracking {
-    private static var started = false
+    /// True once analytics collection is on; `UsageEvents` logs nothing before that.
+    private(set) static var isStarted = false
 
     /// True when the Firebase config file is in the app.
     static var isConfigured: Bool { Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist") != nil }
 
     /// Safe to call as often as you like; starts the SDK once.
     static func startIfAllowed() {
-        guard !started, isConfigured else { return }
+        guard !isStarted, isConfigured else { return }
         #if DEBUG
         guard ProcessInfo.processInfo.environment["CM_ANALYTICS"] == "1" else { return }
         #endif
         // Firebase may already be running for push notifications, with analytics collection off (AdInfo.plist).
         guard FirebaseBoot.configure() else { return }
-        started = true
+        isStarted = true
         Analytics.setAnalyticsCollectionEnabled(true)
         NSLog("CM_INSTALL tracking started")
     }

@@ -192,7 +192,7 @@ most once a week. Restore purchases is on the Pro page and in About & Privacy.
 ## Install tracking (Google Ads conversions)
 
 Google Ads counts an install when the app reports a `first_open` event. `Ads/InstallTracking.swift` starts **Google Analytics
-for Firebase**, which sends it automatically; the app logs no events of its own. It stays off until the Firebase config file
+for Firebase**, which sends it automatically. It stays off until the Firebase config file
 is added, so nothing is sent today. It starts at the same point as the ads (after Google's consent form in the EU/UK, after
 Apple's tracking question elsewhere), and Debug builds stay silent (`CM_ANALYTICS=1` turns it on for testing). Apple's
 SKAdNetwork IDs in `AdInfo.plist` let Google count installs even when the person declines tracking.
@@ -208,8 +208,24 @@ One-time setup:
    import `first_open` (the install). Set it as a primary action for the app campaign.
 4. Ship a new build (bump the build number). Installs of that version onward start to appear in Google Ads, usually within a day
    (iOS installs can take a few days because Apple delays SKAdNetwork reports). Installs of older versions can't be counted.
-5. App Store Connect → **App Privacy**: add *Product Interaction* and confirm *Device ID* and *Advertising Data* are marked as
-   used for Analytics and Third-Party Advertising (`PrivacyInfo.xcprivacy` already says so).
+5. App Store Connect → **App Privacy**: add *Product Interaction* and *Purchase History*, and confirm *Device ID* and
+   *Advertising Data* are marked as used for Analytics and Third-Party Advertising (`PrivacyInfo.xcprivacy` already says so).
+   *Purchase History* is used for Analytics and Third-Party Advertising, linked to the user and used for tracking.
+
+### Events the app logs
+
+All of them are in `Ads/UsageEvents.swift`, and none is sent before tracking has started. They carry no content: only what
+happened and the kind of design (`video`, `photo`, `carousel`).
+
+| Event | When |
+|---|---|
+| `collage_exported` | An export finished (iOS doesn't report whether a share went through, so this stands for "made a collage") |
+| `collage_saved` | A collage was saved to Photos, from the export screen or My Library |
+| `paywall_viewed` | The Pro page appeared |
+| `in_app_purchase` | A verified Pro purchase on this device (`Analytics.logTransaction`, with price and currency). Later renewals, including a free trial turning paid, aren't logged by the app |
+
+To bid on them: Firebase / GA4 → **Admin → Events**, mark `collage_saved` and `in_app_purchase` as **key events**, then import
+them in Google Ads (step 3). Set them as *secondary* actions until there is enough volume (about 10 a day) to bid on.
 
 To check it before release: set `CM_ANALYTICS=1` for a Debug run, look for `CM_INSTALL tracking started` in the log, and watch
 Firebase → **DebugView** (run with `-FIRDebugEnabled`).

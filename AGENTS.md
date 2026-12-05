@@ -104,7 +104,8 @@ Code is under `ios/CollageMagik/CollageMagik/`.
   from the App Store; never hard-code them.
 - **Install tracking**: `Ads/InstallTracking.swift` (Firebase Analytics `first_open` for Google Ads) and
   `Ads/MetaInstallTracking.swift` (Facebook SDK app-activate events for Meta install campaigns). Both start after the
-  consent/ATT step; the app logs no events of its own. **Push** (`System/PushNotifications.swift`): Firebase Cloud Messaging, provisional
+  consent/ATT step; the app's only
+  own events are in `Ads/UsageEvents.swift` (see "Install tracking" in `ios/README.md`). **Push** (`System/PushNotifications.swift`): Firebase Cloud Messaging, provisional
   permission at launch, full permission asked once after the first export, every device on topic `all`.
   **Updates** (`System/UpdateChecker.swift`): iTunes lookup API, shown as a strip, never a popup.
 - `PrivacyInfo.xcprivacy` declares tracking and the ad SDKs' data types; photos, videos, music and collages are never

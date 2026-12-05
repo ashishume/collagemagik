@@ -152,6 +152,7 @@ final class ProStore {
                 // Verified on the device: Pro is on now. The full check (renewal details) can take a few seconds over
                 // the network, so it runs afterwards instead of keeping the person waiting.
                 setPro(plan, renews: t.expirationDate, willRenew: true)
+                UsageEvents.purchased(t)
                 await t.finish()
                 Task { await refreshEntitlements() }
                 return .purchased

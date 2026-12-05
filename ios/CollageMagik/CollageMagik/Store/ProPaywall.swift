@@ -60,7 +60,10 @@ struct ProPaywall: View {
             await pro.loadProducts()
             if pro.products[.yearly] == nil, let first = available.first?.plan { selected = first }
         }
-        .onAppear { withAnimation(.smooth(duration: 0.6).delay(0.1)) { appeared = true } }
+        .onAppear {
+            UsageEvents.paywallViewed()
+            withAnimation(.smooth(duration: 0.6).delay(0.1)) { appeared = true }
+        }
         .onChange(of: pro.isPro) { _, now in
             if now { UINotificationFeedbackGenerator().notificationOccurred(.success) }
         }

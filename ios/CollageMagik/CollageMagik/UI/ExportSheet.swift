@@ -37,10 +37,12 @@ final class ExportJob {
                         Task { @MainActor in self.progress = p }
                     }
                     state = .done(url, isVideo: true)
+                    UsageEvents.collageExported(.video)
                     showAdAfterResult()
                 } else {
                     let url = try await Task.detached { try exporter.exportPNG(at: stillTime, quality: quality) }.value
                     state = .done(url, isVideo: false)
+                    UsageEvents.collageExported(.photo)
                     showAdAfterResult()
                 }
             } catch is CancellationError {
@@ -62,6 +64,7 @@ final class ExportJob {
             do {
                 let urls = try await Task.detached { try exporter.exportSlides() }.value
                 state = .doneSlides(urls)
+                UsageEvents.collageExported(.carousel)
                 showAdAfterResult()
             } catch {
                 state = .failed(error.localizedDescription)

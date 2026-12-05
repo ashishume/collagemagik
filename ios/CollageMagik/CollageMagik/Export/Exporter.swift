@@ -792,6 +792,7 @@ enum PhotoSaver {
                 request?.creationDate = now.addingTimeInterval(-Double(i))
             }
         }
+        await UsageEvents.collageSaved(.carousel)
     }
 
     static func save(url: URL, isVideo: Bool) async throws {
@@ -804,5 +805,6 @@ enum PhotoSaver {
                 PHAssetChangeRequest.creationRequestForAssetFromImage(atFileURL: url)
             }
         }
+        await UsageEvents.collageSaved(isVideo ? .video : .photo)
     }
 }
