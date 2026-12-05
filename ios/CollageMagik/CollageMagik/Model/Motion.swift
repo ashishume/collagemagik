@@ -292,6 +292,15 @@ extension Project {
         return pose.alpha[i]
     }
 
+    /// The cell under (x, y) as it is drawn now: the top-most one in drawing order that is clearly visible, so a cell
+    /// fading out, or parked off the design between scenes, is never picked. -1 when there is none.
+    func visibleCell(at x: Double, _ y: Double, rects: [PxRect]) -> Int {
+        for i in cellDrawOrder.reversed() where rects.indices.contains(i) && cellAlpha(i) >= 0.5 && rects[i].contains(x, y) {
+            return i
+        }
+        return -1
+    }
+
     /// Cells in drawing order, bottom first.
     var cellDrawOrder: [Int] {
         if let pose, pose.order.count == cellCount { return pose.order }

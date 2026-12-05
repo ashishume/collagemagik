@@ -493,9 +493,10 @@ final class CollageStore {
             cells.append(CellState())
             idx = count - 1
         }
-        // a slot keeps its own frame and filter (a template's) when a picture goes into it
+        // a slot keeps its own frame (a template's) when a picture goes into it; the picture itself always starts as
+        // the original, never with the filter the slot's previous picture had
         var placed = CellState(mediaId: mediaId)
-        if cells.indices.contains(idx) { placed.frame = cells[idx].frame; placed.look = cells[idx].look }
+        if cells.indices.contains(idx) { placed.frame = cells[idx].frame }
         cells[idx] = placed
         project.cells = cells
         if count != project.cellCount {
@@ -772,11 +773,27 @@ final class CollageStore {
     func selectCell(_ i: Int?) {
         if i != selectedCell { resizeOpen = false; adjustOpen = false }
         selectedCell = i
+        if let i { holdMotion(showing: i) }
         if i != nil { selectedCaption = nil; selectedSticker = nil; if selectedOverlay != nil { selectOverlay(nil) } }
         if i == nil && tab == .picture {
             tab = returnTab
             swapFrom = nil
         }
+    }
+
+    /// A playing motion design stops when one of its pictures is selected or grabbed, resting where that picture is
+    /// fully in place (the end of the scene it is showing in), so it can be moved, zoomed, turned or swapped without
+    /// chasing it. Play (timeline or full-screen preview) starts it again.
+    func holdMotion(showing cell: Int) {
+        guard project.isMotion, playback.isPlaying, let motion = project.motion, !motion.scenes.isEmpty else { return }
+        let t = playback.playhead
+        let starts = motion.starts
+        let k = motion.sceneIndex(at: t)
+        // while scenes change, a picture that isn't in the new scene is the one leaving: rest on the scene before
+        let inTransition = k > 0 && t - starts[k] < motion.transitionTime(into: k)
+        let scene = inTransition && !motion.scenes[k].slots.contains(cell) ? k - 1 : k
+        let end = scene + 1 < starts.count ? starts[scene + 1] - 0.02 : totalDuration
+        playback.seek(to: max(starts[scene], end))
     }
 
     func openPicture() {

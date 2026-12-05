@@ -258,7 +258,9 @@ struct TextPanel: View {
                             set: { v in store.updateCaption(c.id) { $0.size = v } }
                         ), in: captionSizeRange)
                         .accessibilityLabel(String(localized: "Caption size"))
+                        .accessibilityValue(SliderScale.level(c.size, in: captionSizeRange))
                         Image(systemName: "textformat.size.larger").font(.footnote).foregroundStyle(.secondary)
+                        SliderValue(text: SliderScale.level(c.size, in: captionSizeRange), width: 30)
                     }
                 }
             case .colour:

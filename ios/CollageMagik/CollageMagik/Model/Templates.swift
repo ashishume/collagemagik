@@ -63,17 +63,15 @@ struct DesignTemplate: Identifiable {
     var frameWidth: Double = 22
     /// Frames for the pictures in turn (the first picture gets the first, and so on, repeating); empty = `frame` for all.
     var cellFrames: [PhotoFrame] = []
-    /// A filter on every picture (a "look" for the whole design).
-    var filter: PhotoFilter = .none
     var captions: [Caption] = []
     var stickers: [Sticker] = []
     /// A motion template: its pictures move through these scenes (collage only). Its layout is the last scene's.
     var motion: Motion? = nil
 
-    /// Gives slot `index` the template's own frame and filter.
+    /// Gives slot `index` the template's own frame. Templates never set a filter: every photo and video starts as
+    /// the original, and a filter is only ever the person's own choice (picture tools → Look).
     func dress(_ cell: inout CellState, index: Int) {
         if !cellFrames.isEmpty { cell.frame = cellFrames[index % cellFrames.count] }
-        if filter != .none { cell.look.filter = filter }
     }
 
     /// Picture slots: fixed for a collage, the usual opening count for a carousel.
@@ -172,7 +170,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "motion-party-starter", name: String(localized: "Party starter"), category: .motion, tags: [.party], mode: .collage,
         format: .story, layoutId: "4-grid", isLiving: true, gap: 12, radius: 18, backdrop: gradient(5),
-        frame: .neon, frameColor: "#ff4fd8", frameWidth: 14, filter: .vivid,
+        frame: .neon, frameColor: "#ff4fd8", frameWidth: 14,
         captions: [
             sceneCaption(caption(String(localized: "night out"), .retro, y: 0.86, size: 100, color: "#ff4fd8", look: .neon), 0),
             sceneCaption(caption(String(localized: "PARTY"), .poster, y: 0.5, size: 150, look: .outline, allCaps: true), 4),
@@ -188,7 +186,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "motion-confetti-pop", name: String(localized: "Confetti pop"), category: .motion, tags: [.party, .birthday], mode: .collage,
         format: .post, layoutId: "5-pile", isLiving: true, bg: "#1b1030", backdrop: pattern(.confetti),
-        frame: .instant, frameColor: "#ffffff", frameWidth: 16, filter: .vivid,
+        frame: .instant, frameColor: "#ffffff", frameWidth: 16,
         captions: [sceneCaption(caption(String(localized: "best night\nEVER"), .retro, y: 0.5, size: 110, color: "#ff4fd8", look: .neon,
                                         mix: .tail, accent: .poster), 2)],
         stickers: [emoji("🎉", x: 0.9, y: 0.06, w: 0.11, tilt: 12)],
@@ -201,7 +199,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "motion-dance-floor", name: String(localized: "Dance floor"), category: .motion, tags: [.party], mode: .collage,
         format: .story, layoutId: "6-grid", isLiving: true, gap: 8, radius: 10, bg: "#07070b",
-        frame: .neon, frameColor: "#3de0ff", frameWidth: 12, filter: .chrome,
+        frame: .neon, frameColor: "#3de0ff", frameWidth: 12,
         captions: [sceneCaption(caption(String(localized: "DANCE ALL NIGHT"), .poster, y: 0.5, size: 96, color: "#3de0ff", look: .neon,
                                         allCaps: true), 6)],
         motion: Motion(scenes: [
@@ -216,7 +214,7 @@ let allTemplates: [DesignTemplate] = [
     ),
     DesignTemplate(
         id: "motion-disco", name: String(localized: "Disco fever"), category: .motion, tags: [.party], mode: .collage,
-        format: .square, layoutId: "4-cluster", isLiving: true, backdrop: gradient(0), frame: .circle, filter: .vivid,
+        format: .square, layoutId: "4-cluster", isLiving: true, backdrop: gradient(0), frame: .circle,
         captions: [sceneCaption(caption(String(localized: "Disco fever"), .retro, y: 0.5, size: 100, color: "#ffd6f5", look: .neon), 4)],
         stickers: [emoji("🪩", x: 0.88, y: 0.1, w: 0.13, tilt: 10)],
         motion: Motion(scenes: [
@@ -230,7 +228,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "motion-house-party", name: String(localized: "House party"), category: .motion, tags: [.party, .friends], mode: .collage,
         format: .story, layoutId: "6-mix", isLiving: true, gap: 10, bg: "#ffd23f",
-        frame: .border, frameColor: "#101016", frameWidth: 10, filter: .vivid,
+        frame: .border, frameColor: "#101016", frameWidth: 10,
         captions: [sceneCaption(caption(String(localized: "House party"), .poster, y: 0.56, size: 110, color: "#101016", look: .sticker,
                                         rotation: -4, allCaps: true), 2)],
         motion: Motion(scenes: [
@@ -242,7 +240,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "motion-cheers", name: String(localized: "Cheers"), category: .motion, tags: [.party], mode: .collage,
         format: .post, layoutId: "3-big-top", isLiving: true, gap: 16, radius: 12, backdrop: gradient(6),
-        frame: .shadow, filter: .warm,
+        frame: .shadow,
         captions: [
             sceneCaption(caption(String(localized: "Cheers"), .script, y: 0.5, size: 130, ornament: .sparkles), 0),
             sceneCaption(caption(String(localized: "good vibes"), .vows, y: 0.6, size: 90), 2),
@@ -259,7 +257,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "motion-beach-day", name: String(localized: "Beach day"), category: .motion, tags: [.beach], mode: .collage,
         format: .story, layoutId: "4-tossed", isLiving: true, backdrop: gradient(3),
-        frame: .instant, frameColor: "#fff9ee", frameWidth: 16, filter: .warm,
+        frame: .instant, frameColor: "#fff9ee", frameWidth: 16,
         captions: [
             sceneCaption(caption(String(localized: "Beach day"), .hand, y: 0.9, size: 110, rotation: -4), 0),
             sceneCaption(caption(String(localized: "summer memories"), .hand, y: 0.5, size: 76, color: "#ff7a59", look: .label, rotation: -4), 2),
@@ -273,7 +271,7 @@ let allTemplates: [DesignTemplate] = [
     ),
     DesignTemplate(
         id: "motion-salt-water", name: String(localized: "Salt water"), category: .motion, tags: [.beach], mode: .collage,
-        format: .post, layoutId: "4-band", isLiving: true, gap: 14, radius: 20, backdrop: gradient(4), filter: .cool,
+        format: .post, layoutId: "4-band", isLiving: true, gap: 14, radius: 20, backdrop: gradient(4),
         captions: [
             sceneCaption(caption(String(localized: "Salt water"), .script, y: 0.84, size: 130), 0),
             sceneCaption(caption(String(localized: "summer"), .dreamy, y: 0.5, size: 110, color: "#0b6e7a", look: .sticker), 2),
@@ -286,7 +284,7 @@ let allTemplates: [DesignTemplate] = [
     ),
     DesignTemplate(
         id: "motion-sunset-waves", name: String(localized: "Sunset waves"), category: .motion, tags: [.beach, .travel], mode: .collage,
-        format: .story, layoutId: "3-rows", isLiving: true, gap: 12, radius: 24, backdrop: gradient(1), filter: .warm,
+        format: .story, layoutId: "3-rows", isLiving: true, gap: 12, radius: 24, backdrop: gradient(1),
         captions: [
             sceneCaption(caption(String(localized: "golden hour"), .romance, y: 0.86, size: 120, color: "#fff3e0"), 0),
             sceneCaption(caption(String(localized: "Sunset waves"), .script, y: 0.333, size: 96, color: "#fff3e0", look: .plate), 2),
@@ -300,7 +298,6 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "motion-beach-club", name: String(localized: "Beach club"), category: .motion, tags: [.beach], mode: .collage,
         format: .square, layoutId: "3-cols", isLiving: true, gap: 18, radius: 80, bg: "#f7efe0", backdrop: pattern(.stripes),
-        filter: .vivid,
         captions: [sceneCaption(caption(String(localized: "Beach club"), .retro, y: 0.5, size: 96, color: "#e2552b", look: .sticker,
                                         rotation: -6), 1)],
         stickers: [emoji("🌴", x: 0.12, y: 0.1, w: 0.13, tilt: -8), emoji("☀️", x: 0.88, y: 0.1, w: 0.13)],
@@ -312,7 +309,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "motion-island-time", name: String(localized: "Island time"), category: .motion, tags: [.beach, .travel], mode: .collage,
         format: .post, layoutId: "6-wall", isLiving: true, bg: "#0f6e6e",
-        frame: .stamp, frameColor: "#fff8ea", frameWidth: 16, filter: .vintage,
+        frame: .stamp, frameColor: "#fff8ea", frameWidth: 16,
         captions: [
             sceneCaption(caption(String(localized: "Island time"), .note, y: 0.87, size: 80, color: "#fff8ea", rotation: -3), 1),
             sceneCaption(caption(String(localized: "wish you were here"), .script, y: 0.83, size: 90, color: "#fff8ea"), 2),
@@ -326,7 +323,7 @@ let allTemplates: [DesignTemplate] = [
     ),
     DesignTemplate(
         id: "motion-surf-club", name: String(localized: "Surf club"), category: .motion, tags: [.beach], mode: .collage,
-        format: .story, layoutId: "4-big-top", isLiving: true, gap: 8, bg: "#f4e9d8", filter: .film,
+        format: .story, layoutId: "4-big-top", isLiving: true, gap: 8, bg: "#f4e9d8",
         captions: [sceneCaption(caption(String(localized: "Surf club"), .poster, y: 0.55, size: 120, color: "#e2552b", look: .sticker,
                                         allCaps: true), 2)],
         motion: Motion(scenes: [
@@ -338,7 +335,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "motion-poolside", name: String(localized: "Poolside"), category: .motion, tags: [.beach, .friends], mode: .collage,
         format: .square, layoutId: "4-offset", isLiving: true, bg: "#3ec6e0",
-        frame: .tape, frameColor: "#ffffff", frameWidth: 12, filter: .vivid,
+        frame: .tape, frameColor: "#ffffff", frameWidth: 12,
         captions: [sceneCaption(caption(String(localized: "Poolside"), .retro, x: 0.2, y: 0.84, size: 72, color: "#ff5fa2", look: .sticker,
                                         rotation: -6), 0)],
         stickers: [emoji("🍹", x: 0.91, y: 0.05, w: 0.08, tilt: 10)],
@@ -352,7 +349,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "motion-love-letter", name: String(localized: "Love letter"), category: .motion, tags: [.love, .dateNight], mode: .collage,
         format: .post, layoutId: "3-tossed", isLiving: true, bg: "#f7e6e3", backdrop: pattern(.hearts),
-        frameColor: "#ffffff", frameWidth: 16, cellFrames: [.instant, .instant, .tape], filter: .warm,
+        frameColor: "#ffffff", frameWidth: 16, cellFrames: [.instant, .instant, .tape],
         captions: [
             sceneCaption(caption(String(localized: "with love"), .signature, y: 0.9, size: 100, color: "#b23a5b"), 0),
             sceneCaption(caption(String(localized: "you & me"), .signature, x: 0.8, y: 0.14, size: 80, color: "#b23a5b", rotation: 8), 2),
@@ -366,7 +363,7 @@ let allTemplates: [DesignTemplate] = [
     ),
     DesignTemplate(
         id: "motion-heartbeat", name: String(localized: "Heartbeat"), category: .motion, tags: [.love], mode: .collage,
-        format: .post, layoutId: "4-cluster", isLiving: true, backdrop: gradient(7), frame: .heart, filter: .vivid,
+        format: .post, layoutId: "4-cluster", isLiving: true, backdrop: gradient(7), frame: .heart,
         captions: [sceneCaption(caption(String(localized: "be mine"), .script, y: 0.042, size: 76), 3)],
         motion: Motion(scenes: [
             MotionScene(layoutId: "1-centre", slots: [0], length: 1.0, move: .zoomIn, entrance: .slam),
@@ -378,7 +375,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "motion-only-you", name: String(localized: "Only you"), category: .motion, tags: [.love, .dateNight], mode: .collage,
         format: .square, layoutId: "2-overlap", isLiving: true, bg: "#1a1418",
-        frame: .border, frameColor: "#ffffff", frameWidth: 12, filter: .fade,
+        frame: .border, frameColor: "#ffffff", frameWidth: 12,
         captions: [
             sceneCaption(caption(String(localized: "you, always"), .signature, y: 0.86, size: 100, color: "#ffd6e7"), 0),
             sceneCaption(caption(String(localized: "you + me"), .signature, x: 0.2, y: 0.84, size: 84, color: "#ffd6e7", rotation: -6), 2),
@@ -391,7 +388,7 @@ let allTemplates: [DesignTemplate] = [
     ),
     DesignTemplate(
         id: "motion-forever-us", name: String(localized: "Forever us"), category: .motion, tags: [.love, .wedding], mode: .collage,
-        format: .story, layoutId: "3-cols", isLiving: true, gap: 18, bg: "#fbf3ef", frame: .arch, filter: .warm,
+        format: .story, layoutId: "3-cols", isLiving: true, gap: 18, bg: "#fbf3ef", frame: .arch,
         captions: [sceneCaption(caption(String(localized: "forever"), .signature, y: 0.9, size: 130, color: "#b23a5b"), 0)],
         motion: Motion(scenes: [
             MotionScene(layoutId: "1-centre", slots: [0], length: 2.4, move: .zoomOut, entrance: .rise),
@@ -401,7 +398,7 @@ let allTemplates: [DesignTemplate] = [
     ),
     DesignTemplate(
         id: "motion-rose-petals", name: String(localized: "Rose petals"), category: .motion, tags: [.love], mode: .collage,
-        format: .post, layoutId: "4-zigzag", isLiving: true, backdrop: gradient(2), frame: .heart, filter: .warm,
+        format: .post, layoutId: "4-zigzag", isLiving: true, backdrop: gradient(2), frame: .heart,
         captions: [sceneCaption(caption(String(localized: "love"), .romance, x: 0.24, y: 0.88, size: 90, color: "#b23a5b"), 1)],
         stickers: [emoji("🌹", x: 0.8, y: 0.12, w: 0.1, tilt: 12)],
         motion: Motion(scenes: [
@@ -411,7 +408,7 @@ let allTemplates: [DesignTemplate] = [
     ),
     DesignTemplate(
         id: "motion-then-now", name: String(localized: "Then & now"), category: .motion, tags: [.love, .beforeAfter], mode: .collage,
-        format: .story, layoutId: "2-stack", isLiving: true, gap: 10, bg: "#120d0f", filter: .film,
+        format: .story, layoutId: "2-stack", isLiving: true, gap: 10, bg: "#120d0f",
         captions: [
             sceneCaption(caption(String(localized: "then"), .script, y: 0.86, size: 140), 0),
             sceneCaption(caption(String(localized: "now"), .script, y: 0.86, size: 140), 1),
@@ -427,7 +424,7 @@ let allTemplates: [DesignTemplate] = [
     // Date night
     DesignTemplate(
         id: "motion-date-night", name: String(localized: "Date night"), category: .motion, tags: [.dateNight, .love], mode: .collage,
-        format: .story, layoutId: "3-big-top", isLiving: true, gap: 10, radius: 14, bg: "#140d12", filter: .film,
+        format: .story, layoutId: "3-big-top", isLiving: true, gap: 10, radius: 14, bg: "#140d12",
         captions: [
             sceneCaption(caption(String(localized: "Date night"), .vows, y: 0.85, size: 120, ornament: .heart), 0),
             sceneCaption(caption(String(localized: "just us"), .signature, y: 0.6, size: 100, color: "#ff6fa8", look: .neon), 2),
@@ -441,7 +438,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "motion-dinner-for-two", name: String(localized: "Dinner for two"), category: .motion, tags: [.dateNight, .food], mode: .collage,
         format: .post, layoutId: "3-big-left", isLiving: true, gap: 14, bg: "#2a1a14",
-        frame: .gallery, frameColor: "#f6ead7", frameWidth: 14, filter: .warm,
+        frame: .gallery, frameColor: "#f6ead7", frameWidth: 14,
         captions: [sceneCaption(caption(String(localized: "Dinner for two"), .serif, y: 0.1, size: 70, color: "#f6ead7"), 1)],
         motion: Motion(scenes: [
             MotionScene(layoutId: "2-side", slots: [0, 1], length: 2.4, entrance: .slide),
@@ -452,7 +449,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "motion-movie-night", name: String(localized: "Movie night"), category: .motion, tags: [.dateNight, .friends], mode: .collage,
         format: .post, layoutId: "4-big-top", isLiving: true, gap: 12, bg: "#7a0d12",
-        frame: .border, frameColor: "#f6e7c1", frameWidth: 10, filter: .film,
+        frame: .border, frameColor: "#f6e7c1", frameWidth: 10,
         captions: [
             sceneCaption(caption(String(localized: "NOW SHOWING"), .poster, y: 0.1, size: 66, color: "#ffd84d", allCaps: true), 0),
             sceneCaption(caption(String(localized: "Movie night"), .retro, y: 0.55, size: 100, color: "#ffd84d", look: .neon), 2),
@@ -467,7 +464,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "motion-coffee-date", name: String(localized: "Coffee date"), category: .motion, tags: [.dateNight, .food], mode: .collage,
         format: .post, layoutId: "3-cascade", isLiving: true, bg: "#e9dccb", backdrop: pattern(.dots),
-        frameColor: "#fbfaf6", frameWidth: 14, cellFrames: [.instant, .tape, .instant], filter: .warm,
+        frameColor: "#fbfaf6", frameWidth: 14, cellFrames: [.instant, .tape, .instant],
         captions: [
             sceneCaption(caption(String(localized: "Coffee date"), .hand, y: 0.9, size: 90, color: "#5a3a28", rotation: -3), 0),
             sceneCaption(caption(String(localized: "little things"), .diary, x: 0.2, y: 0.85, size: 64, color: "#5a3a28", rotation: -4), 2),
@@ -481,7 +478,7 @@ let allTemplates: [DesignTemplate] = [
     ),
     DesignTemplate(
         id: "motion-under-the-stars", name: String(localized: "Under the stars"), category: .motion, tags: [.dateNight, .travel], mode: .collage,
-        format: .story, layoutId: "3-stairs", isLiving: true, backdrop: gradient(5), frame: .circle, filter: .cool,
+        format: .story, layoutId: "3-stairs", isLiving: true, backdrop: gradient(5), frame: .circle,
         captions: [
             sceneCaption(caption(String(localized: "Under the stars"), .dreamy, y: 0.9, size: 96, color: "#e5d6ff"), 0),
             sceneCaption(caption(String(localized: "Under the stars"), .dreamy, x: 0.22, y: 0.84, size: 50, color: "#e5d6ff"), 1),
@@ -495,7 +492,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "motion-picnic-date", name: String(localized: "Picnic date"), category: .motion, tags: [.dateNight, .food], mode: .collage,
         format: .post, layoutId: "5-scrapbook", isLiving: true, bg: "#f6efe2", backdrop: pattern(.checks),
-        frameColor: "#ffffff", frameWidth: 16, cellFrames: [.instant, .tape], filter: .warm,
+        frameColor: "#ffffff", frameWidth: 16, cellFrames: [.instant, .tape],
         captions: [sceneCaption(caption(String(localized: "Picnic date"), .hand, x: 0.82, y: 0.2, size: 64, color: "#c0392b", rotation: 6), 0)],
         motion: Motion(scenes: [
             MotionScene(layoutId: "2-pile", slots: [0, 1], length: 2.4, move: .sway, entrance: .drop),
@@ -507,7 +504,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "motion-birthday-bash", name: String(localized: "Birthday bash"), category: .motion, tags: [.birthday, .party], mode: .collage,
         format: .post, layoutId: "5-hero", isLiving: true, gap: 14, radius: 12, bg: "#ffe3ec", backdrop: pattern(.confetti),
-        frame: .border, frameColor: "#ffffff", frameWidth: 12, filter: .vivid,
+        frame: .border, frameColor: "#ffffff", frameWidth: 12,
         captions: [
             sceneCaption(caption(String(localized: "Happy Birthday"), .script, y: 0.1, size: 78, color: "#d6336c", ornament: .sparkles), 0),
             sceneCaption(caption(String(localized: "bring cake"), .marker, y: 0.4, size: 70, color: "#d6336c", look: .sticker, rotation: -4), 2),
@@ -521,7 +518,7 @@ let allTemplates: [DesignTemplate] = [
     ),
     DesignTemplate(
         id: "motion-make-a-wish", name: String(localized: "Make a wish"), category: .motion, tags: [.birthday], mode: .collage,
-        format: .story, layoutId: "4-band", isLiving: true, backdrop: gradient(8), frame: .circle, filter: .warm,
+        format: .story, layoutId: "4-band", isLiving: true, backdrop: gradient(8), frame: .circle,
         captions: [
             sceneCaption(caption(String(localized: "Make a wish"), .dreamy, y: 0.88, size: 110, color: "#6c4dff"), 0),
             sceneCaption(caption(String(localized: "Happy Birthday"), .script, y: 0.5, size: 100, ornament: .sparkles), 1),
@@ -534,7 +531,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "motion-birthday-wall", name: String(localized: "Birthday wall"), category: .motion, tags: [.birthday, .party], mode: .collage,
         format: .square, layoutId: "6-wall", isLiving: true, backdrop: gradient(1),
-        frame: .instant, frameColor: "#ffffff", frameWidth: 14, filter: .vivid,
+        frame: .instant, frameColor: "#ffffff", frameWidth: 14,
         captions: [sceneCaption(caption(String(localized: "it's my\nBIRTHDAY"), .poster, y: 0.84, size: 100, look: .neon, mix: .lead,
                                         accent: .retro), 2)],
         stickers: [emoji("🎈", x: 0.1, y: 0.86, w: 0.12, tilt: -10), emoji("🎉", x: 0.9, y: 0.86, w: 0.12, tilt: 12)],
@@ -548,7 +545,7 @@ let allTemplates: [DesignTemplate] = [
     // Friends
     DesignTemplate(
         id: "motion-squad-goals", name: String(localized: "Squad goals"), category: .motion, tags: [.friends], mode: .collage,
-        format: .square, layoutId: "6-wide", isLiving: true, gap: 6, bg: "#18181c", filter: .vivid,
+        format: .square, layoutId: "6-wide", isLiving: true, gap: 6, bg: "#18181c",
         captions: [sceneCaption(caption(String(localized: "the squad"), .marker, y: 0.5, size: 90, look: .label), 6)],
         motion: Motion(scenes: [
             MotionScene(layoutId: "1-full", slots: [0], length: 1.0, move: .zoomIn),
@@ -563,7 +560,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "motion-besties", name: String(localized: "Besties"), category: .motion, tags: [.friends], mode: .collage,
         format: .post, layoutId: "2-pile", isLiving: true, backdrop: gradient(8),
-        frameColor: "#ffffff", frameWidth: 16, cellFrames: [.instant, .tape], filter: .warm,
+        frameColor: "#ffffff", frameWidth: 16, cellFrames: [.instant, .tape],
         captions: [
             sceneCaption(caption(String(localized: "Besties"), .marker, y: 0.5, size: 120, color: "#ff5fa2", look: .label, rotation: -4), 0),
             sceneCaption(caption(String(localized: "us, lately"), .vows, x: 0.82, y: 0.18, size: 76, color: "#3d2c8d", rotation: 8), 1),
@@ -577,7 +574,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "motion-road-trip", name: String(localized: "Road trip"), category: .motion, tags: [.friends, .travel], mode: .collage,
         format: .story, layoutId: "4-zigzag", isLiving: true, bg: "#f2e3c6", backdrop: pattern(.dots),
-        frameColor: "#fbfaf6", frameWidth: 14, cellFrames: [.stamp, .instant, .stamp, .instant], filter: .vintage,
+        frameColor: "#fbfaf6", frameWidth: 14, cellFrames: [.stamp, .instant, .stamp, .instant],
         captions: [
             sceneCaption(caption(String(localized: "Road trip"), .poster, y: 0.88, size: 110, color: "#e2552b", look: .label, allCaps: true), 0),
             sceneCaption(caption(String(localized: "day 1"), .hand, x: 0.78, y: 0.12, size: 64, color: "#2b4a8b", rotation: 6), 3),
@@ -596,7 +593,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "motion-festival", name: String(localized: "Festival"), category: .motion, tags: [.friends, .party], mode: .collage,
         format: .story, layoutId: "6-stairs", isLiving: true, gap: 10, radius: 14, backdrop: gradient(1),
-        frame: .neon, frameColor: "#ffd23f", frameWidth: 12, filter: .vivid,
+        frame: .neon, frameColor: "#ffd23f", frameWidth: 12,
         captions: [
             sceneCaption(caption(String(localized: "LIVE"), .poster, y: 0.86, size: 160, color: "#ffd23f", look: .neon, allCaps: true), 1),
             sceneCaption(caption(String(localized: "Festival"), .retro, y: 0.4, size: 130, color: "#ff4fd8", look: .neon), 2),
@@ -611,7 +608,7 @@ let allTemplates: [DesignTemplate] = [
     // Travel and outdoors
     DesignTemplate(
         id: "motion-wanderlust", name: String(localized: "Wanderlust"), category: .motion, tags: [.travel], mode: .collage,
-        format: .story, layoutId: "5-hero", isLiving: true, gap: 10, radius: 16, backdrop: gradient(10), filter: .film,
+        format: .story, layoutId: "5-hero", isLiving: true, gap: 10, radius: 16, backdrop: gradient(10),
         captions: [
             sceneCaption(caption(String(localized: "Wanderlust"), .script, y: 0.85, size: 140, ornament: .swash), 0),
             sceneCaption(caption(String(localized: "where we went"), .magazine, y: 0.4, size: 70, look: .plate), 2),
@@ -625,7 +622,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "motion-passport", name: String(localized: "Passport stamps"), category: .motion, tags: [.travel], mode: .collage,
         format: .post, layoutId: "4-tossed", isLiving: true, bg: "#e9dfcf", backdrop: pattern(.grid),
-        frame: .stamp, frameColor: "#fbfaf6", frameWidth: 16, filter: .vintage,
+        frame: .stamp, frameColor: "#fbfaf6", frameWidth: 16,
         captions: [sceneCaption(caption(String(localized: "par avion"), .typewriter, y: 0.5, size: 48, color: "#2b4a8b", look: .label,
                                         rotation: -6), 2)],
         stickers: [shape("seal.fill", color: "#c0392b", x: 0.88, y: 0.93, w: 0.1, tilt: 12)],
@@ -638,7 +635,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "motion-into-the-wild", name: String(localized: "Into the wild"), category: .motion, tags: [.travel], mode: .collage,
         format: .post, layoutId: "3-big-left", isLiving: true, gap: 12, bg: "#1f2a1f",
-        frame: .border, frameColor: "#efe6d2", frameWidth: 10, filter: .cool,
+        frame: .border, frameColor: "#efe6d2", frameWidth: 10,
         captions: [sceneCaption(caption(String(localized: "Into the wild"), .engraved, y: 0.86, size: 80, color: "#efe6d2", allCaps: true), 0)],
         motion: Motion(scenes: [
             MotionScene(layoutId: "1-full", slots: [0], length: 2.6, move: .zoomOut),
@@ -649,7 +646,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "motion-city-lights", name: String(localized: "City lights"), category: .motion, tags: [.travel, .party], mode: .collage,
         format: .story, layoutId: "3-cols", isLiving: true, gap: 12, backdrop: gradient(5),
-        frame: .neon, frameColor: "#3de0ff", frameWidth: 10, filter: .chrome,
+        frame: .neon, frameColor: "#3de0ff", frameWidth: 10,
         captions: [sceneCaption(caption(String(localized: "City lights"), .poster, y: 0.88, size: 110, color: "#ffd84d", look: .neon,
                                         allCaps: true), 0)],
         motion: Motion(scenes: [
@@ -661,7 +658,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "motion-snow-days", name: String(localized: "Snow days"), category: .motion, tags: [.holidays, .travel], mode: .collage,
         format: .square, layoutId: "5-scrapbook", isLiving: true, bg: "#e9f1f8", backdrop: pattern(.dots),
-        frame: .instant, frameColor: "#ffffff", frameWidth: 14, filter: .cool,
+        frame: .instant, frameColor: "#ffffff", frameWidth: 14,
         captions: [sceneCaption(caption(String(localized: "Snow days"), .hand, x: 0.26, y: 0.49, size: 64, color: "#2b4a8b", rotation: -4), 1)],
         stickers: [emoji("❄️", x: 0.5, y: 0.975, w: 0.06)],
         motion: Motion(scenes: [
@@ -673,7 +670,7 @@ let allTemplates: [DesignTemplate] = [
     // Wedding
     DesignTemplate(
         id: "motion-just-married", name: String(localized: "Just married"), category: .motion, tags: [.wedding, .love], mode: .collage,
-        format: .post, layoutId: "3-big-top", isLiving: true, gap: 16, radius: 6, bg: "#fbf7f2", frame: .shadow, filter: .fade,
+        format: .post, layoutId: "3-big-top", isLiving: true, gap: 16, radius: 6, bg: "#fbf7f2", frame: .shadow,
         captions: [
             sceneCaption(caption(String(localized: "Just married"), .vows, y: 0.1, size: 92, color: "#8a6d3b", ornament: .heart), 0),
             sceneCaption(caption(String(localized: "forever"), .signature, y: 0.6, size: 110), 2),
@@ -686,7 +683,7 @@ let allTemplates: [DesignTemplate] = [
     ),
     DesignTemplate(
         id: "motion-first-dance", name: String(localized: "First dance"), category: .motion, tags: [.wedding, .love], mode: .collage,
-        format: .story, layoutId: "3-big-bottom", isLiving: true, gap: 10, bg: "#0e0d0c", filter: .mono,
+        format: .story, layoutId: "3-big-bottom", isLiving: true, gap: 10, bg: "#0e0d0c",
         captions: [sceneCaption(caption(String(localized: "First dance"), .vows, y: 0.86, size: 120), 0)],
         motion: Motion(scenes: [
             MotionScene(layoutId: "1-full", slots: [0], length: 2.8, move: .zoomIn),
@@ -696,7 +693,7 @@ let allTemplates: [DesignTemplate] = [
     ),
     DesignTemplate(
         id: "motion-ever-after", name: String(localized: "Ever after"), category: .motion, tags: [.wedding], mode: .collage,
-        format: .post, layoutId: "4-magazine", isLiving: true, gap: 10, bg: "#f6efe7", filter: .fade,
+        format: .post, layoutId: "4-magazine", isLiving: true, gap: 10, bg: "#f6efe7",
         captions: [sceneCaption(caption(String(localized: "happily ever after"), .signature, y: 0.09, size: 76, color: "#8a6d3b"), 1)],
         motion: Motion(scenes: [
             MotionScene(layoutId: "1-full", slots: [0], length: 2.6, move: .drift),
@@ -718,7 +715,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "motion-paw-prints", name: String(localized: "Paw prints"), category: .motion, tags: [.pets], mode: .collage,
         format: .square, layoutId: "3-tossed", isLiving: true, bg: "#fff4e0", backdrop: pattern(.dots),
-        frameColor: "#fbfaf6", frameWidth: 14, cellFrames: [.instant, .tape, .stamp], filter: .warm,
+        frameColor: "#fbfaf6", frameWidth: 14, cellFrames: [.instant, .tape, .stamp],
         captions: [sceneCaption(caption(String(localized: "my best friend"), .hand, x: 0.78, y: 0.14, size: 52, color: "#6b3e1f", rotation: 6), 1)],
         stickers: [emoji("🐾", x: 0.86, y: 0.88, w: 0.1, tilt: 12)],
         motion: Motion(scenes: [
@@ -728,7 +725,7 @@ let allTemplates: [DesignTemplate] = [
     ),
     DesignTemplate(
         id: "motion-zoomies", name: String(localized: "Zoomies"), category: .motion, tags: [.pets], mode: .collage,
-        format: .story, layoutId: "4-big-top", isLiving: true, gap: 10, radius: 20, backdrop: gradient(6), filter: .vivid,
+        format: .story, layoutId: "4-big-top", isLiving: true, gap: 10, radius: 20, backdrop: gradient(6),
         captions: [sceneCaption(caption(String(localized: "Zoomies"), .marker, y: 0.55, size: 120, color: "#101016", look: .sticker,
                                         rotation: -6), 4)],
         motion: Motion(scenes: [
@@ -741,7 +738,7 @@ let allTemplates: [DesignTemplate] = [
     ),
     DesignTemplate(
         id: "motion-brunch-club", name: String(localized: "Brunch club"), category: .motion, tags: [.food, .friends], mode: .collage,
-        format: .square, layoutId: "5-cross", isLiving: true, bg: "#f4ead8", backdrop: pattern(.checks), frame: .circle, filter: .warm,
+        format: .square, layoutId: "5-cross", isLiving: true, bg: "#f4ead8", backdrop: pattern(.checks), frame: .circle,
         captions: [sceneCaption(caption(String(localized: "Brunch club"), .note, x: 0.17, y: 0.17, size: 50, color: "#a3392b", rotation: -8), 1)],
         stickers: [emoji("🍳", x: 0.83, y: 0.17, w: 0.14, tilt: 10), emoji("🥐", x: 0.17, y: 0.83, w: 0.14, tilt: -10),
                    emoji("☕️", x: 0.83, y: 0.83, w: 0.14, tilt: 8)],
@@ -752,7 +749,7 @@ let allTemplates: [DesignTemplate] = [
     ),
     DesignTemplate(
         id: "motion-beast-mode", name: String(localized: "Beast mode"), category: .motion, tags: [.fitness], mode: .collage,
-        format: .story, layoutId: "3-rows", isLiving: true, gap: 8, bg: "#0d0d0f", filter: .chrome,
+        format: .story, layoutId: "3-rows", isLiving: true, gap: 8, bg: "#0d0d0f",
         captions: [sceneCaption(caption(String(localized: "Beast mode"), .poster, y: 0.333, size: 110, color: "#d7ff3b", look: .outline,
                                         allCaps: true), 3)],
         motion: Motion(scenes: [
@@ -780,7 +777,7 @@ let allTemplates: [DesignTemplate] = [
     // Holidays
     DesignTemplate(
         id: "motion-countdown", name: String(localized: "Countdown"), category: .motion, tags: [.holidays, .party], mode: .collage,
-        format: .story, layoutId: "4-grid", isLiving: true, gap: 10, radius: 16, backdrop: gradient(5), filter: .vivid,
+        format: .story, layoutId: "4-grid", isLiving: true, gap: 10, radius: 16, backdrop: gradient(5),
         captions: [
             sceneCaption(caption("3", .poster, y: 0.5, size: 240, look: .outline), 0),
             sceneCaption(caption("2", .poster, y: 0.5, size: 240, look: .outline), 1),
@@ -797,7 +794,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "motion-christmas-magic", name: String(localized: "Christmas magic"), category: .motion, tags: [.holidays], mode: .collage,
         format: .post, layoutId: "6-wall", isLiving: true, backdrop: gradient(10),
-        frame: .instant, frameColor: "#fffaf0", frameWidth: 14, filter: .warm,
+        frame: .instant, frameColor: "#fffaf0", frameWidth: 14,
         captions: [
             sceneCaption(caption(String(localized: "Merry Christmas"), .script, y: 0.1, size: 84, ornament: .sparkles), 0),
             sceneCaption(caption(String(localized: "Merry Christmas"), .script, y: 0.83, size: 84, ornament: .sparkles), 1),
@@ -811,7 +808,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "motion-spooky-season", name: String(localized: "Spooky season"), category: .motion, tags: [.holidays, .party], mode: .collage,
         format: .story, layoutId: "3-cascade", isLiving: true, bg: "#120a05",
-        frame: .torn, frameColor: "#f2e6d0", frameWidth: 14, filter: .noir,
+        frame: .torn, frameColor: "#f2e6d0", frameWidth: 14,
         captions: [
             sceneCaption(caption(String(localized: "Spooky season"), .chalk, y: 0.86, size: 110, color: "#ff7a1a"), 0),
             sceneCaption(caption(String(localized: "Spooky season"), .chalk, x: 0.2, y: 0.84, size: 58, color: "#ff7a1a"), 2),
@@ -826,7 +823,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "motion-festival-of-lights", name: String(localized: "Festival of lights"), category: .motion, tags: [.holidays], mode: .collage,
         format: .post, layoutId: "5-sandwich", isLiving: true, gap: 14, radius: 16, bg: "#2a0f2e",
-        frame: .neon, frameColor: "#ffd23f", frameWidth: 12, filter: .warm,
+        frame: .neon, frameColor: "#ffd23f", frameWidth: 12,
         captions: [sceneCaption(caption(String(localized: "Happy Diwali"), .vows, y: 0.1, size: 90, color: "#fff3c4", ornament: .sparkles), 0)],
         motion: Motion(scenes: [
             MotionScene(layoutId: "1-centre", slots: [0], length: 2.2, move: .zoomIn, entrance: .pop),
@@ -837,7 +834,7 @@ let allTemplates: [DesignTemplate] = [
     // Everyday
     DesignTemplate(
         id: "motion-ootd", name: String(localized: "Outfit of the day"), category: .motion, tags: [.moodboard], mode: .collage,
-        format: .story, layoutId: "3-cols", isLiving: true, gap: 10, bg: "#f1ece3", filter: .chrome,
+        format: .story, layoutId: "3-cols", isLiving: true, gap: 10, bg: "#f1ece3",
         captions: [sceneCaption(caption("OOTD", .magazine, y: 0.07, size: 120), 3)],
         motion: Motion(scenes: [
             MotionScene(layoutId: "1-full", slots: [0], length: 1.4, move: .zoomOut),
@@ -848,7 +845,7 @@ let allTemplates: [DesignTemplate] = [
     ),
     DesignTemplate(
         id: "motion-summer-dump", name: String(localized: "Summer dump"), category: .motion, tags: [.photoDump, .beach], mode: .collage,
-        format: .post, layoutId: "9-grid", isLiving: true, gap: 8, radius: 10, bg: "#ffffff", filter: .warm,
+        format: .post, layoutId: "9-grid", isLiving: true, gap: 8, radius: 10, bg: "#ffffff",
         captions: [sceneCaption(caption(String(localized: "summer"), .dreamy, y: 0.5, size: 140), 9)],
         motion: Motion(scenes: (0..<9).map { i -> MotionScene in
             MotionScene(layoutId: "1-full", slots: [i], length: 0.55, transition: .cut, move: .zoomIn)
@@ -974,7 +971,6 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "motion-film", name: String(localized: "Film reel"), category: .motion, tags: [.photoDump], mode: .collage,
         format: .story, layoutId: "3-filmstrip", isLiving: true, bg: "#141416", frame: .film, frameColor: "#101016", frameWidth: 22,
-        filter: .film,
         captions: [caption(String(localized: "roll 01"), .typewriter, y: 0.05, size: 40, color: "#ff9a3c")],
         motion: Motion(scenes: [
             MotionScene(layoutId: "3-filmstrip", slots: [0, 1, 2], length: 2.8, move: .drift, entrance: .rise),
@@ -1307,7 +1303,7 @@ let allTemplates: [DesignTemplate] = [
     ),
     DesignTemplate(
         id: "c-summer-tape", name: String(localized: "Summer memories"), category: .travel, tags: [.beach], mode: .collage, format: .post,
-        layoutId: "4-tossed", backdrop: gradient(2), frame: .tape, frameColor: "#fffaf2", frameWidth: 14, filter: .warm,
+        layoutId: "4-tossed", backdrop: gradient(2), frame: .tape, frameColor: "#fffaf2", frameWidth: 14,
         captions: [caption(String(localized: "summer memories"), .vows, y: 0.475, size: 80, color: "#ffffff", look: .plate, rotation: -4)],
         stickers: [emoji("☀️", x: 0.92, y: 0.05, w: 0.1)]
     ),
@@ -1329,7 +1325,7 @@ let allTemplates: [DesignTemplate] = [
     ),
     DesignTemplate(
         id: "c-noir-strip", name: String(localized: "Noir film"), category: .minimal, mode: .collage, format: .post,
-        layoutId: "3-filmstrip", bg: "#0b0b0d", frame: .film, frameColor: "#141416", frameWidth: 24, filter: .noir,
+        layoutId: "3-filmstrip", bg: "#0b0b0d", frame: .film, frameColor: "#141416", frameWidth: 24,
         captions: [
             caption(String(localized: "after hours"), .typewriter, x: 0.5, y: 0.055, size: 46, color: "#f2f2f2"),
             caption(String(localized: "frames 24—26"), .typewriter, x: 0.5, y: 0.955, size: 30, color: "#ff9a3c"),
@@ -1353,7 +1349,7 @@ let allTemplates: [DesignTemplate] = [
     ),
     DesignTemplate(
         id: "c-golden-hour", name: String(localized: "Golden hour"), category: .travel, tags: [.beach], mode: .collage, format: .story,
-        layoutId: "4-offset", radius: 22, backdrop: gradient(1), filter: .warm,
+        layoutId: "4-offset", radius: 22, backdrop: gradient(1),
         captions: [caption(String(localized: "golden hour"), .romance, x: 0.5, y: 0.965, size: 92, color: "#fff3e0")]
     ),
     DesignTemplate(
@@ -1363,18 +1359,18 @@ let allTemplates: [DesignTemplate] = [
     ),
     DesignTemplate(
         id: "c-postcard-vintage", name: String(localized: "Wish you were here"), category: .travel, mode: .collage, format: .post,
-        layoutId: "1-tilt", bg: "#e9dfcf", backdrop: pattern(.stripes), frame: .stamp, frameColor: "#fbfaf6", frameWidth: 22, filter: .vintage,
+        layoutId: "1-tilt", bg: "#e9dfcf", backdrop: pattern(.stripes), frame: .stamp, frameColor: "#fbfaf6", frameWidth: 22,
         captions: [caption(String(localized: "wish you were here"), .script, x: 0.5, y: 0.9, size: 84, color: "#2b4a8b", rotation: -3)],
         stickers: [shape("seal.fill", color: "#c0392b", x: 0.86, y: 0.1, w: 0.12, tilt: 12)]
     ),
     DesignTemplate(
         id: "c-print-wall", name: String(localized: "Print wall"), category: .photoDump, mode: .collage, format: .post,
-        layoutId: "6-wall", bg: "#c9a77c", backdrop: pattern(.confetti), frame: .instant, frameColor: "#fbfaf6", frameWidth: 12, filter: .film,
+        layoutId: "6-wall", bg: "#c9a77c", backdrop: pattern(.confetti), frame: .instant, frameColor: "#fbfaf6", frameWidth: 12,
         captions: [caption(String(localized: "the good days"), .note, x: 0.5, y: 0.86, size: 72, color: "#3b2416", look: .label)]
     ),
     DesignTemplate(
         id: "c-lookbook", name: String(localized: "Lookbook"), category: .moodboard, mode: .collage, format: .story,
-        layoutId: "3-big-left", gap: 14, bg: "#111114", filter: .chrome,
+        layoutId: "3-big-left", gap: 14, bg: "#111114",
         captions: [
             caption(String(localized: "LOOKBOOK"), .poster, x: 0.06, y: 0.5, size: 54, color: "#ffffff", allCaps: true, vertical: true),
             caption(String(localized: "autumn '26"), .magazine, x: 0.7, y: 0.965, size: 48, color: "#e9e2d6"),
@@ -1382,7 +1378,7 @@ let allTemplates: [DesignTemplate] = [
     ),
     DesignTemplate(
         id: "c-retro-chrome", name: String(localized: "Retro"), category: .friends, mode: .collage, format: .square,
-        layoutId: "4-grid", gap: 20, radius: 26, backdrop: gradient(4), filter: .vivid,
+        layoutId: "4-grid", gap: 20, radius: 26, backdrop: gradient(4),
         captions: [caption(String(localized: "Retro"), .retro, x: 0.5, y: 0.5, size: 120, color: "#ff5fa2", look: .sticker)]
     ),
 
@@ -1390,7 +1386,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "c-photo-pile", name: String(localized: "Photo pile"), category: .photoDump, mode: .collage, format: .post,
         layoutId: "5-pile", bg: "#b98f62", backdrop: pattern(.dots), frameColor: "#fbfaf6", frameWidth: 14,
-        cellFrames: [.instant, .torn, .tape, .stamp, .instant], filter: .film,
+        cellFrames: [.instant, .torn, .tape, .stamp, .instant],
         captions: [caption(String(localized: "the best of\nSUMMER"), .poster, x: 0.5, y: 0.5, size: 96, color: "#ffffff", look: .label,
                            rotation: -4, allCaps: false, mix: .lead, accent: .hand)],
         stickers: [emoji("📌", x: 0.28, y: 0.05, w: 0.07), emoji("📌", x: 0.7, y: 0.06, w: 0.07, tilt: 20)]
@@ -1429,7 +1425,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "c-cascade", name: String(localized: "Cascade"), category: .minimal, mode: .collage, format: .post,
         layoutId: "3-cascade", bg: "#efeae3", frameColor: "#101016", frameWidth: 20,
-        cellFrames: [.border, .film, .border], filter: .chrome,
+        cellFrames: [.border, .film, .border],
         captions: [
             caption(String(localized: "SEQUENCE"), .poster, x: 0.04, y: 0.75, size: 34, color: "#101016", allCaps: true, vertical: true),
             caption(String(localized: "01 — 03"), .engraved, x: 0.22, y: 0.93, size: 34, color: "#101016"),
@@ -1446,7 +1442,7 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "c-zigzag", name: String(localized: "Zigzag trip"), category: .travel, mode: .collage, format: .story,
         layoutId: "4-zigzag", bg: "#e9dfcf", backdrop: pattern(.dots), frameColor: "#fbfaf6", frameWidth: 14,
-        cellFrames: [.stamp, .instant, .stamp, .instant], filter: .vintage,
+        cellFrames: [.stamp, .instant, .stamp, .instant],
         captions: [
             caption(String(localized: "day 1"), .hand, x: 0.78, y: 0.12, size: 64, color: "#2b4a8b", rotation: 6),
             caption(String(localized: "day 2"), .hand, x: 0.22, y: 0.42, size: 64, color: "#2b4a8b", rotation: -6),
@@ -1467,7 +1463,7 @@ let allTemplates: [DesignTemplate] = [
     ),
     DesignTemplate(
         id: "c-party-fan", name: String(localized: "Party fan"), category: .birthday, tags: [.party], mode: .collage, format: .story,
-        layoutId: "3-fan", backdrop: gradient(5), frame: .neon, frameColor: "#ffd23f", filter: .vivid,
+        layoutId: "3-fan", backdrop: gradient(5), frame: .neon, frameColor: "#ffd23f",
         captions: [
             caption(String(localized: "it's my\nBIRTHDAY"), .poster, x: 0.5, y: 0.12, size: 120, color: "#ffffff", look: .neon, mix: .lead, accent: .retro),
             caption(String(localized: "bring cake"), .marker, x: 0.5, y: 0.88, size: 60, color: "#101016", look: .sticker),
@@ -1477,12 +1473,12 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "c-recipe", name: String(localized: "Recipe card"), category: .food, mode: .collage, format: .post,
         layoutId: "4-hero-prints", bg: "#fff8ee", backdrop: pattern(.checks), frameColor: "#ffffff", frameWidth: 14,
-        cellFrames: [.gallery, .tape, .tape, .tape], filter: .warm,
+        cellFrames: [.gallery, .tape, .tape, .tape],
         captions: [caption(String(localized: "Sunday pasta"), .script, x: 0.5, y: 0.06, size: 84, color: "#a3392b", look: .plate)]
     ),
     DesignTemplate(
         id: "c-headline", name: String(localized: "Headline"), category: .moodboard, mode: .collage, format: .post,
-        layoutId: "4-magazine", bg: "#f2efe8", filter: .mono,
+        layoutId: "4-magazine", bg: "#f2efe8",
         captions: [
             caption(String(localized: "The Daily Edit"), .magazine, x: 0.5, y: 0.07, size: 92, color: "#111114"),
             caption(String(localized: "WEEKEND EDITION · NO. 12"), .typewriter, x: 0.5, y: 0.135, size: 24, color: "#111114"),
@@ -1491,7 +1487,7 @@ let allTemplates: [DesignTemplate] = [
     ),
     DesignTemplate(
         id: "c-neon-pile", name: String(localized: "Concert night"), category: .friends, tags: [.party], mode: .collage, format: .story,
-        layoutId: "5-pile", bg: "#07070b", frame: .neon, frameColor: "#ff4fd8", filter: .chrome,
+        layoutId: "5-pile", bg: "#07070b", frame: .neon, frameColor: "#ff4fd8",
         captions: [caption(String(localized: "LIVE"), .poster, x: 0.5, y: 0.5, size: 150, color: "#3de0ff", look: .neon, allCaps: true, vertical: false)],
         stickers: [emoji("🎸", x: 0.9, y: 0.95, w: 0.09, tilt: 14), emoji("⚡️", x: 0.1, y: 0.95, w: 0.08)]
     ),
@@ -1547,7 +1543,7 @@ let allTemplates: [DesignTemplate] = [
     ),
     DesignTemplate(
         id: "k-noir", name: String(localized: "Noir story"), category: .minimal, mode: .carousel,
-        style: .flow, bg: "#0b0b0d", filter: .noir,
+        style: .flow, bg: "#0b0b0d",
         captions: [
             caption(String(localized: "chapter one"), .magazine, x: 0.5, y: 0.06, size: 70, color: "#f2f2f2"),
             caption(String(localized: "swipe →"), .typewriter, x: 1.82, y: 0.95, size: 34, color: "#bdbdbd"),
@@ -1555,7 +1551,7 @@ let allTemplates: [DesignTemplate] = [
     ),
     DesignTemplate(
         id: "k-polaroid-tour", name: String(localized: "Polaroid tour"), category: .travel, mode: .carousel,
-        style: .scatter, bg: "#e8dcc6", backdrop: pattern(.dots), frame: .instant, frameColor: "#fbfaf6", filter: .film,
+        style: .scatter, bg: "#e8dcc6", backdrop: pattern(.dots), frame: .instant, frameColor: "#fbfaf6",
         captions: [caption(String(localized: "the trip"), .hand, x: 0.5, y: 0.5, size: 96, color: "#3b2f2a", rotation: -6)],
         stickers: [emoji("🗺️", x: 1.5, y: 0.9, w: 0.12, tilt: 8), emoji("📍", x: 0.85, y: 0.12, w: 0.08)]
     ),
@@ -1566,7 +1562,7 @@ let allTemplates: [DesignTemplate] = [
     ),
     DesignTemplate(
         id: "k-magazine", name: String(localized: "Magazine spread"), category: .moodboard, mode: .carousel,
-        style: .mosaic, gap: 10, bg: "#f6f1ea", filter: .chrome,
+        style: .mosaic, gap: 10, bg: "#f6f1ea",
         captions: [
             caption(String(localized: "THE EDIT"), .magazine, x: 0.5, y: 0.5, size: 110, color: "#ffffff", allCaps: true),
             caption(String(localized: "VOL. 2"), .poster, x: 0.06, y: 0.5, size: 30, color: "#ffffff", allCaps: true, vertical: true),
@@ -1574,12 +1570,12 @@ let allTemplates: [DesignTemplate] = [
     ),
     DesignTemplate(
         id: "k-golden", name: String(localized: "Golden days"), category: .travel, mode: .carousel,
-        style: .duo, gap: 12, radius: 20, backdrop: gradient(1), filter: .warm,
+        style: .duo, gap: 12, radius: 20, backdrop: gradient(1),
         captions: [caption(String(localized: "golden days"), .romance, x: 0.5, y: 0.5, size: 100, color: "#fff3e0")]
     ),
     DesignTemplate(
         id: "k-stamps", name: String(localized: "Stamp journey"), category: .travel, mode: .carousel,
-        style: .stagger, gap: 24, bg: "#e9dfcf", frame: .stamp, frameColor: "#fbfaf6", frameWidth: 16, filter: .vintage,
+        style: .stagger, gap: 24, bg: "#e9dfcf", frame: .stamp, frameColor: "#fbfaf6", frameWidth: 16,
         captions: [caption(String(localized: "par avion"), .typewriter, x: 0.5, y: 0.6, size: 44, color: "#2b4a8b", look: .label, rotation: -5)]
     ),
     DesignTemplate(
@@ -1590,7 +1586,7 @@ let allTemplates: [DesignTemplate] = [
     ),
     DesignTemplate(
         id: "k-chapters", name: String(localized: "Chapters"), category: .travel, mode: .carousel,
-        style: .flow, bg: "#0e0e12", filter: .film,
+        style: .flow, bg: "#0e0e12",
         captions: [
             caption(String(localized: "chapter one\nArrival"), .magazine, x: 0.5, y: 0.1, size: 70, color: "#ffffff", look: .plate, mix: .lead, accent: .typewriter),
             caption(String(localized: "chapter two\nWandering"), .magazine, x: 1.5, y: 0.1, size: 70, color: "#ffffff", look: .plate, mix: .lead, accent: .typewriter),
@@ -1608,13 +1604,13 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "k-film-diary", name: String(localized: "Film diary"), category: .photoDump, mode: .carousel,
         style: .squareFlow, bg: "#141416", frameColor: "#101016", frameWidth: 26,
-        cellFrames: [.film, .date], filter: .film,
+        cellFrames: [.film, .date],
         captions: [caption(String(localized: "roll 02 · 36 exp"), .typewriter, x: 0.5, y: 0.04, size: 30, color: "#ff9a3c")]
     ),
     DesignTemplate(
         id: "k-postcards", name: String(localized: "Postcards"), category: .travel, mode: .carousel,
         style: .stagger, gap: 22, bg: "#e9dfcf", backdrop: pattern(.stripes), frameColor: "#fbfaf6", frameWidth: 16,
-        cellFrames: [.stamp, .border], filter: .vintage,
+        cellFrames: [.stamp, .border],
         captions: [caption(String(localized: "greetings\nfrom far away"), .script, x: 0.5, y: 0.55, size: 90, color: "#2b4a8b", look: .label,
                            rotation: -5, mix: .tail, accent: .typewriter)],
         stickers: [shape("seal.fill", color: "#c0392b", x: 0.9, y: 0.08, w: 0.1, tilt: 12)]
@@ -1622,12 +1618,12 @@ let allTemplates: [DesignTemplate] = [
     DesignTemplate(
         id: "k-party-wall", name: String(localized: "Party wall"), category: .birthday, tags: [.party], mode: .carousel,
         style: .wall, gap: 18, bg: "#1b1030", backdrop: pattern(.confetti), frameColor: "#ffffff", frameWidth: 10,
-        cellFrames: [.instant, .shadow, .neon], filter: .vivid,
+        cellFrames: [.instant, .shadow, .neon],
         captions: [caption(String(localized: "best night\nEVER"), .retro, x: 0.5, y: 0.5, size: 140, color: "#ff4fd8", look: .neon, mix: .tail, accent: .poster)]
     ),
     DesignTemplate(
         id: "k-moodboard", name: String(localized: "Mood swipe"), category: .moodboard, mode: .carousel,
-        style: .mosaic, gap: 8, bg: "#e9e2d6", cellFrames: [.none, .none, .circle, .none, .arch], filter: .fade,
+        style: .mosaic, gap: 8, bg: "#e9e2d6", cellFrames: [.none, .none, .circle, .none, .arch],
         captions: [
             caption(String(localized: "MOOD"), .poster, x: 0.06, y: 0.5, size: 40, color: "#ffffff", allCaps: true, vertical: true),
             caption(String(localized: "soft season"), .romance, x: 1.5, y: 0.5, size: 90, color: "#ffffff"),

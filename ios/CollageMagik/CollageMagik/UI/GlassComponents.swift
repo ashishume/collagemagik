@@ -285,6 +285,43 @@ struct GlassIconButton: View {
     }
 }
 
+/// The number beside a slider, so it's always clear where on its scale a setting is.
+struct SliderValue: View {
+    let text: String
+    var width: CGFloat = 44
+
+    var body: some View {
+        Text(text)
+            .font(.caption.monospacedDigit())
+            .foregroundStyle(.secondary)
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+            .frame(width: width, alignment: .trailing)
+            .accessibilityHidden(true)
+    }
+}
+
+/// How each kind of slider shows its value. One scale per kind, the same everywhere in the app.
+enum SliderScale {
+    /// Where the value sits on its range, 0 (lowest) to 100 (highest): sizes, gap, corners, thickness.
+    static func level(_ v: Double, in r: ClosedRange<Double>) -> String {
+        let span = r.upperBound - r.lowerBound
+        let f = span > 0 ? (min(max(v, r.lowerBound), r.upperBound) - r.lowerBound) / span : 0
+        return String(localized: "\(Int((f * 100).rounded()))")
+    }
+    /// Zoom as a percentage of the picture's fitted size: 100% to 400%.
+    static func zoom(_ v: Double) -> String { String(localized: "\(Int((v * 100).rounded()))%") }
+    /// A volume 0...1 as 0% to 100%.
+    static func percent(_ v: Double) -> String { String(localized: "\(Int((v * 100).rounded()))%") }
+    /// An angle in degrees, 0° when level.
+    static func degrees(_ v: Double) -> String { String(localized: "\(Int(v.rounded()))°") }
+    /// A setting centred on 0, -1...1 shown as -100 to +100 (photo Light, Contrast, Colour, Warmth).
+    static func signed(_ v: Double) -> String {
+        let n = Int((v * 100).rounded())
+        return n > 0 ? "+\(n)" : "\(n)"
+    }
+}
+
 /// A labelled slider row.
 struct SliderRow: View {
     let title: String

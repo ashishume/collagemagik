@@ -193,6 +193,13 @@ struct StageView: View {
         store.shown.cellRects(W: size.width, H: size.height)
     }
 
+    /// The picture under a touch as it is drawn right now: the top-most visible one (in a motion design the cells
+    /// move, restack and fade, so the one on top isn't always the last), or -1.
+    private func cellAt(_ p: CGPoint, _ size: CGSize) -> Int {
+        let shown = store.shown
+        return shown.visibleCell(at: p.x, p.y, rects: shown.cellRects(W: size.width, H: size.height))
+    }
+
     // MARK: Collage and full-screen preview
 
     private func stage(size: CGSize) -> some View {
@@ -615,8 +622,11 @@ struct StageView: View {
 
     /// The caption under a touch (the one on top wins). A little slack makes small captions easy to grab.
     private func captionAt(_ p: CGPoint, _ size: CGSize) -> Caption? {
-        store.shown.captions.last { c in
-            !c.text.isEmpty && CaptionRenderer.layout(c, project: store.project, W: size.width, H: size.height).contains(p, slack: 12)
+        let shown = store.shown
+        // a motion design's caption only while it is clearly on screen (not one fading out over the pictures)
+        return shown.captions.last { c in
+            !c.text.isEmpty && shown.captionAlpha(c) >= 0.5
+                && CaptionRenderer.layout(c, project: store.project, W: size.width, H: size.height).contains(p, slack: 12)
         }
     }
 
@@ -756,8 +766,8 @@ struct StageView: View {
             return overlayGeometry(o, size)?.outer.contains(p.x, p.y) ?? false
         }
         if let s = store.selectedCell {
-            let r = rects(size)
-            return r.indices.contains(s) && r[s].contains(p.x, p.y)
+            // on it only where it is the picture you see (not under another one, not faded out)
+            return cellAt(p, size) == s
         }
         return false
     }
@@ -767,13 +777,14 @@ struct StageView: View {
     }
 
     private func tap(_ p: CGPoint, _ size: CGSize) {
-        let cell = hitCell(rects(size), x: p.x, y: p.y)
+        let cell = cellAt(p, size)
         if let from = store.swapFrom {
             if cell >= 0 && cell != from { store.swapCells(from, cell) } else { withAnimation { store.swapFrom = nil } }
             return
         }
         if hasSelection {
             if onSelection(p, size) {
+                if let s = store.selectedCell { store.holdMotion(showing: s) }
                 // tap the selected caption again to change its words; an empty selected cell asks for a picture
                 if let id = store.selectedCaption {
                     store.editingCaption = id
@@ -821,6 +832,7 @@ struct StageView: View {
             return
         }
         if onIt, let s = store.selectedCell, store.project.cells[s].mediaId != nil {
+            store.holdMotion(showing: s)
             gestureCell = s
             return
         }
@@ -965,6 +977,7 @@ struct StageView: View {
         pinchCell = -1
         if captionPinch == nil, overlayPinch == nil, stickerPinch == nil, let s = store.selectedCell, store.swapFrom == nil,
            store.project.cells.indices.contains(s), store.project.cells[s].mediaId != nil {
+            store.holdMotion(showing: s)
             pinchCell = s
             pinchBase = store.project.cells[s].zoom
         }
@@ -978,6 +991,7 @@ struct StageView: View {
         cellTurn = nil
         if captionTurn == nil, overlayTurn == nil, stickerTurn == nil, let s = store.selectedCell, store.swapFrom == nil,
            store.project.cells.indices.contains(s), store.project.cells[s].mediaId != nil {
+            store.holdMotion(showing: s)
             cellTurn = (s, store.project.cells[s].angle)
         }
         turnLock = nil
@@ -1051,7 +1065,7 @@ struct StageView: View {
     private func liftBegin(_ p: CGPoint, _ size: CGSize) {
         guard store.selectedCaption == nil, store.selectedOverlay == nil, store.selectedSticker == nil else { return }
         guard captionAt(p, size) == nil, overlayAt(p, size) == nil, stickerAt(p, size) == nil else { return }
-        let cell = hitCell(rects(size), x: p.x, y: p.y)
+        let cell = cellAt(p, size)
         guard cell >= 0, store.swapFrom == nil, store.project.cells[cell].mediaId != nil else { return }
         if let s = store.selectedCell, s != cell { return }
         selectAndOpen(cell)
@@ -1062,7 +1076,7 @@ struct StageView: View {
     private func liftMove(_ p: CGPoint, _ size: CGSize) {
         guard var l = lift else { return }
         l.point = p
-        let over = hitCell(rects(size), x: p.x, y: p.y)
+        let over = cellAt(p, size)
         if over != l.over, over >= 0, over != l.from { UISelectionFeedbackGenerator().selectionChanged() }
         l.over = over
         lift = l
@@ -1071,7 +1085,7 @@ struct StageView: View {
     private func liftEnd(_ p: CGPoint, _ size: CGSize, completed: Bool) {
         defer { lift = nil }
         guard completed, let l = lift else { return }
-        let over = hitCell(rects(size), x: p.x, y: p.y)
+        let over = cellAt(p, size)
         if over >= 0 && over != l.from { store.swapCells(l.from, over) }
     }
 }

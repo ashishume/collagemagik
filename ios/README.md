@@ -2,7 +2,7 @@
 
 Native SwiftUI port of the web app, built for iOS 26+ with Liquid Glass. Apple ID `6832640005`, bundle ID
 `com.axpo.collagemagik`. On the home screen and inside the app it is **Collage Magic** (renamed from "Insta Collage", since "Insta" is a term
-Meta treats as its brand). Current version: **1.0.7 (build 6)**.
+Meta treats as its brand). Current version: **1.0.8 (build 6)**.
 
 **App Store listing to set with the next version** (App Store Connect → the app → the new version → App Information):
 Name **Collage Magic**, Subtitle **Collage Maker & Editor**. The live listing still says "Insta Collage Maker & Editor" until
@@ -65,7 +65,7 @@ editor's top bar shows it as a title instead of a switch. A carousel's dock read
 
 **Templates** (`Model/Templates.swift`, `UI/TemplateViews.swift`): a `DesignTemplate` is a design without pictures
 (layout or carousel style, size, gap, corners, background, frame, placeholder captions and stickers). `allTemplates`
-holds 161 (139 collage, 22 carousel) in 23 categories (the "With video" category puts clips in the first, biggest slots; `tags` lists a template under more categories, so a themed motion template also shows under Party, Beach, Love, Date night and so on), including free-form ones (tossed and tilted prints, piles, fans, a heart of photos, pinboard, magazine, film strip, bubbles, staircase) and ones that set a filter or a different frame per photo (`filter`, `cellFrames`); add one by adding an entry. Previews are drawn by the real
+holds 161 (139 collage, 22 carousel) in 23 categories (the "With video" category puts clips in the first, biggest slots; `tags` lists a template under more categories, so a themed motion template also shows under Party, Beach, Love, Date night and so on), including free-form ones (tossed and tilted prints, piles, fans, a heart of photos, pinboard, magazine, film strip, bubbles, staircase) and ones that give each photo a different frame (`cellFrames`). Templates never set a filter: every photo and video starts as the original; add one by adding an entry. Previews are drawn by the real
 renderer (`TemplatePreview`), with sample scenes on Home and the person's own pictures in the editor
 (Layout / Slides → Templates). Picking one from Home starts a design with it and opens the photo picker; in the editor
 it re-lays the pictures already there, and Undo brings the previous design back. A collage template keeps its slots as
@@ -91,6 +91,10 @@ restacked through `MotionPose`, which `layout(for:)` uses); the preview (`store.
 export and the template cards draw that copy, so they match. Videos play through scene changes and repeat to fill the
 design, whose length is the sum of its scenes. Captions with a `scene` show only during that scene and fade with it.
 The last scene of a template shows every picture (the design's still look in cards and drafts).
+Tapping and gestures follow what is on screen: a tap picks the topmost picture that is visible at that moment
+(hidden or fading pictures and fading captions can't be picked, `Project.visibleCell`). Selecting a picture, or starting
+to drag, pinch or twist it, while the design plays pauses it at the end of the scene where that picture is settled
+(`CollageStore.holdMotion`), so it holds still while you edit it.
 
 **Editing scenes** (`UI/MotionPanel.swift`, actions in `Model/MotionEditing.swift`): in a motion design the Layout
 tab becomes the scene editor. A strip of scenes (tap one to jump to it, + adds a copy after it), the scene on screen
@@ -120,7 +124,11 @@ Magazine, Engraved, Slab), so nothing is downloaded or bundled for them.
 **Photo looks** (`Model/PhotoLook.swift`): picture tools → Look gives a photo a filter (Original, Vivid, Warm, Cool, Fade,
 Film, Chrome, Vintage, Mono, Noir; each swatch shows the photo itself) and Light / Contrast / Colour / Warmth. One
 Core Image renderer (`PhotoLookRenderer`, cached) feeds the preview, the crop screen and every export. Photos only;
-videos play as they are.
+videos play as they are. A picture always starts as Original, also when it replaces another in a slot.
+
+**Slider values** (`SliderValue` / `SliderScale` in `UI/GlassComponents.swift`): every slider shows its number, one scale
+per kind: sizes, gap, corners, thickness and caption size 0–100 (lowest to highest), zoom 100–400%, volume 0–100%,
+tilt in degrees, photo Light / Contrast / Colour / Warmth −100 to +100 (0 = original), scene length in seconds.
 
 ## Carousel mode
 

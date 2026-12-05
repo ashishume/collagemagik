@@ -65,13 +65,13 @@ struct StickerTools: View {
         VStack(spacing: 6) {
             slider(String(localized: "Size"), symbol: "arrow.up.left.and.arrow.down.right",
                    value: Binding(get: { st.w }, set: { v in store.updateSticker(st.id) { $0.w = v } }),
-                   range: stickerSizeRange)
+                   range: stickerSizeRange, format: { SliderScale.level($0, in: stickerSizeRange) })
             slider(String(localized: "Tilt"), symbol: "rotate.right",
                    value: Binding(
                        get: { clamp(st.tilt, -180, 180) },
                        set: { v in store.updateSticker(st.id) { $0.tilt = abs(v) < 2 ? 0 : v } }
                    ),
-                   range: -180...180)
+                   range: -180...180, format: SliderScale.degrees)
         }
     }
 
@@ -127,7 +127,8 @@ struct StickerTools: View {
         }
     }
 
-    private func slider(_ title: String, symbol: String, value: Binding<Double>, range: ClosedRange<Double>) -> some View {
+    private func slider(_ title: String, symbol: String, value: Binding<Double>, range: ClosedRange<Double>,
+                        format: (Double) -> String) -> some View {
         HStack(spacing: 8) {
             Label(title, systemImage: symbol)
                 .font(.footnote)
@@ -135,6 +136,8 @@ struct StickerTools: View {
                 .frame(width: 66, alignment: .leading)
             Slider(value: value, in: range)
                 .accessibilityLabel(title)
+                .accessibilityValue(format(value.wrappedValue))
+            SliderValue(text: format(value.wrappedValue))
         }
     }
 }

@@ -504,10 +504,8 @@ extension StylePanel {
             rowLabel(title, symbol: symbol)
             Slider(value: value, in: range)
                 .accessibilityLabel(title)
-            Text(String(localized: "\(Int(value.wrappedValue.rounded()))"))
-                .font(.footnote.monospacedDigit())
-                .foregroundStyle(.secondary)
-                .frame(width: 26, alignment: .trailing)
+                .accessibilityValue(SliderScale.level(value.wrappedValue, in: range))
+            SliderValue(text: SliderScale.level(value.wrappedValue, in: range), width: 30)
         }
         .frame(height: Self.sliderRowHeight)
     }
@@ -555,6 +553,8 @@ struct AudioPanel: View {
                     set: { v in store.setLane(lane.mediaId) { $0.volume = v } }
                 ), in: 0...1)
                 .accessibilityLabel(String(localized: "Volume of video \(name)"))
+                .accessibilityValue(SliderScale.percent(lane.volume))
+                SliderValue(text: SliderScale.percent(lane.volume))
             } else {
                 Text(String(localized: "No sound in this video")).font(.footnote).foregroundStyle(.secondary)
                 Spacer()
@@ -584,6 +584,8 @@ struct AudioPanel: View {
                     set: { v in store.project.music?.volume = v }
                 ), in: 0...1)
                 .accessibilityLabel(String(localized: "Music volume"))
+                .accessibilityValue(SliderScale.percent(music.volume))
+                SliderValue(text: SliderScale.percent(music.volume))
             }
             Toggle(String(localized: "Fade out at the end"), isOn: Binding(
                 get: { music.fadeOut },
@@ -675,7 +677,9 @@ struct PicturePanel: View {
                             set: { v in store.setCellView(sel) { $0.zoom = v } }
                         ), in: 1...4)
                         .accessibilityLabel(String(localized: "Zoom"))
+                        .accessibilityValue(SliderScale.zoom(cell.zoom))
                         Image(systemName: "plus.magnifyingglass").font(.footnote).foregroundStyle(.secondary)
+                        SliderValue(text: SliderScale.zoom(cell.zoom))
                         GlassIconButton(symbol: "arrow.counterclockwise", label: String(localized: "Reset zoom, position, rotation and flip"), size: 30) {
                             withAnimation(.smooth) { store.resetCell(sel) }
                         }
@@ -833,7 +837,9 @@ struct OverlayPanel: View {
                 Image(systemName: "minus.magnifyingglass").font(.footnote).foregroundStyle(.secondary)
                 Slider(value: Binding(get: { o.zoom }, set: { v in store.updateOverlay(o.id) { $0.zoom = v } }), in: 1...4)
                     .accessibilityLabel(String(localized: "Zoom"))
+                    .accessibilityValue(SliderScale.zoom(o.zoom))
                 Image(systemName: "plus.magnifyingglass").font(.footnote).foregroundStyle(.secondary)
+                SliderValue(text: SliderScale.zoom(o.zoom))
                 GlassIconButton(symbol: "arrow.counterclockwise", label: String(localized: "Reset zoom, position, rotation and flip"), size: 30) {
                     withAnimation(.smooth) { store.resetOverlayView(o.id) }
                 }
@@ -899,18 +905,19 @@ struct OverlayPanel: View {
         VStack(spacing: 6) {
             labeledSlider(String(localized: "Size"), symbol: "arrow.up.left.and.arrow.down.right",
                           value: Binding(get: { o.w }, set: { v in store.updateOverlay(o.id) { $0.w = v } }),
-                          range: overlayWidthRange)
+                          range: overlayWidthRange, format: { SliderScale.level($0, in: overlayWidthRange) })
             labeledSlider(String(localized: "Tilt"), symbol: "rotate.right",
                           value: Binding(
                               get: { clamp(o.tilt, -45, 45) },
                               // level holds on a little, so a straight photo is easy to get back
                               set: { v in store.updateOverlay(o.id) { $0.tilt = abs(v) < 1.5 ? 0 : v } }
                           ),
-                          range: -45...45)
+                          range: -45...45, format: SliderScale.degrees)
         }
     }
 
-    private func labeledSlider(_ title: String, symbol: String, value: Binding<Double>, range: ClosedRange<Double>) -> some View {
+    private func labeledSlider(_ title: String, symbol: String, value: Binding<Double>, range: ClosedRange<Double>,
+                               format: (Double) -> String) -> some View {
         HStack(spacing: 8) {
             Label(title, systemImage: symbol)
                 .font(.footnote)
@@ -918,6 +925,8 @@ struct OverlayPanel: View {
                 .frame(width: 66, alignment: .leading)
             Slider(value: value, in: range)
                 .accessibilityLabel(title)
+                .accessibilityValue(format(value.wrappedValue))
+            SliderValue(text: format(value.wrappedValue))
         }
     }
 
@@ -1014,10 +1023,8 @@ struct PhotoLookTools: View {
                     set: { v in store.setCellLook(sel) { $0[keyPath: adjusting.keyPath] = abs(v) < 0.04 ? 0 : v } }
                 ), in: -1...1)
                 .accessibilityLabel(adjusting.title)
-                Text(String(localized: "\(Int((cell.look[keyPath: adjusting.keyPath] * 100).rounded()))"))
-                    .font(.caption.monospacedDigit())
-                    .foregroundStyle(.secondary)
-                    .frame(width: 34, alignment: .trailing)
+                .accessibilityValue(SliderScale.signed(cell.look[keyPath: adjusting.keyPath]))
+                SliderValue(text: SliderScale.signed(cell.look[keyPath: adjusting.keyPath]), width: 38)
                 GlassIconButton(symbol: "arrow.counterclockwise", label: String(localized: "Back to the original photo"), size: 30) {
                     withAnimation(.smooth) { store.setCellLook(sel) { $0 = PhotoLook() } }
                 }
