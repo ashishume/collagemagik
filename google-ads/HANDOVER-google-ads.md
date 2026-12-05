@@ -84,6 +84,15 @@ Done (5 Dec, via Windsor):
   a ₹30 target was judged too low for these markets).
 - Campaign is still **PAUSED**.
 
+Done (5 Dec, via Windsor, owner approved):
+- Location matching changed from "presence or interest" to **presence** only (people actually in the four countries).
+- Language targeting set to **English** (it was unset, i.e. every language).
+- Not possible on an App install campaign: age, gender, interest or network targeting (Google's AI picks the
+  audience). Last 30 days before the change, 85% of spend went to Display on mobile; Search cost about the same per
+  first open (₹27.7 vs ₹28.8).
+- New creatives for a second ad group are ready: `output/v7/` video and `photos/v4/` images (see `README.md`). They
+  have to be added in the Google Ads website (Windsor cannot add App campaign assets).
+
 Not done:
 - **Creatives.** Owner must approve before anything is generated. Existing material in this folder:
   - `photos/v3/image-assets/`: 24 English images (trip, features, carousel scenes) in 1.91:1, 4:5, 1:1, 9:16, with and
