@@ -13,14 +13,15 @@ const root = path.resolve("..", "photos", version);
 const BANNER_MAX = 150 * 1024;
 
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });
-const comps = (await getCompositions(serveUrl)).filter((c) => c.durationInFrames === 1 && c.id.includes(filter));
+const browserExecutable = process.env.REMOTION_BROWSER ?? null;
+const comps = (await getCompositions(serveUrl, { browserExecutable })).filter((c) => c.durationInFrames === 1 && c.id.includes(filter));
 
 for (const composition of comps) {
   const { id } = composition;
   if (id.startsWith("logo-")) {
     const output = path.join(root, "logos", `collagemagik-${id}-${composition.width}x${composition.height}.png`);
     fs.mkdirSync(path.dirname(output), { recursive: true });
-    await renderStill({ serveUrl, composition, output, imageFormat: "png" });
+    await renderStill({ serveUrl, composition, browserExecutable, output, imageFormat: "png" });
     console.log(output);
     continue;
   }
@@ -31,7 +32,7 @@ for (const composition of comps) {
   fs.mkdirSync(path.dirname(output), { recursive: true });
   let q = 92;
   for (;;) {
-    await renderStill({ serveUrl, composition, output, imageFormat: "jpeg", jpegQuality: q });
+    await renderStill({ serveUrl, composition, browserExecutable, output, imageFormat: "jpeg", jpegQuality: q });
     const size = fs.statSync(output).size;
     if (!isBanner || size <= BANNER_MAX || q <= 40) {
       console.log(`${output} ${(size / 1024).toFixed(0)} KB q${q}${isBanner && size > BANNER_MAX ? " OVER 150KB" : ""}`);

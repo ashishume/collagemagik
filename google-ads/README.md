@@ -1,4 +1,4 @@
-# Ad creatives: CollageMagik
+# Ad creatives: Collage Magic
 
 ```
 google-ads/
@@ -10,13 +10,43 @@ google-ads/
 │   ├── v3/
 │   ├── v4/
 │   ├── v5/
-│   └── v6/  (motion templates, current)
+│   ├── v6/  (motion templates)
+│   └── v7/  ("Made to move": the whole app, current)
 └── photos/      Images (v1 and v2 were deleted: they said "Insta Collage")
-    └── v3/  (current)
+    ├── v3/  (says CollageMagik; display-banners/ are still only here)
+    │   ├── image-assets/     App, Demand Gen and Responsive Display images
+    │   ├── display-banners/  Fixed-size Display image ads (all under 150 KB)
+    │   └── logos/
+    └── v4/  (current: Collage Magic, new move/mix designs)
         ├── image-assets/     App, Demand Gen and Responsive Display images
-        ├── display-banners/  Fixed-size Display image ads (all under 150 KB)
         └── logos/            Square 1:1 and landscape 4:1 logos
 ```
+
+## v7 video + v4 images: "Made to move", the whole app (5 Dec 2026)
+
+For a **new ad group** next to the current creatives. Earlier ads each showed one feature; these show the whole app
+in one go: photos and videos together, motion templates, collages and carousels. All text and voice say
+**Collage Magic** (`APP_NAME` in `source/src/ad/theme.ts` changed from "CollageMagik").
+
+- **Video** `output/v7/collagemagik-made-to-move-*.mp4` (9:16, 1:1, 16:9; 20.9 s). Photos and videos merge ("BOTH!"),
+  a motion template is picked, filled with photos and videos and comes alive, a collage plays clips next to photos,
+  a carousel is swiped with pictures crossing every seam, then the end card. One edit (`source/src/v7/AdMove.tsx`)
+  lays every scene out in a 1000-unit box that each format places and scales; subtitles sit at the bottom (9:16, 1:1)
+  or in the left column (16:9).
+- Voiceover: `source/voiceover-script-v7.md`, ElevenLabs "Kristen - Natural Upbeat" (eleven_v4), audio
+  `source/public/audio/vo-move-v7.mp3`, word timings `source/src/data/v7-words.json` (from ElevenLabs, no Whisper).
+  The `-music` files were rendered without it (`voice: false`), music and captions only.
+- Render: `bash scripts/render-videos.sh v7 Move collagemagik-made-to-move` from `source/` (with the voice), or
+  `PROPS='{"voice":false}' bash scripts/render-videos.sh v7 Move collagemagik-made-to-move-music` (without).
+- **Images** `photos/v4/`: two new picture-first designs without phone mock-ups (`source/src/photos/Showcase.tsx`):
+  `move` (motion template + collage + carousel cards, "Photos + videos, made to move.") and `mix` (one collage, two
+  videos and two photos tagged, "Photos and videos. One collage."), each in 1.91:1, 1:1, 4:5 and 9:16, with and
+  without text. The v3 designs (`trip`, `carousel`, `features`) and both logos are re-rendered there with the new name.
+  Render with `node scripts/render-photos.mjs v4 asset-move` (or `asset-mix`, `logo-`, ...).
+- Rendering in a Claude cloud session: Remotion starts Chrome with the proxy turned off, so Google Fonts never load.
+  Point `REMOTION_BROWSER` (used by `render-videos.sh`, `render-photos.mjs` and `preview-frames.mjs`) at a wrapper
+  that removes `--no-proxy-server` / `--proxy-server=*` / `--proxy-bypass-list=*` and passes
+  `--proxy-server=$HTTPS_PROXY` to the Playwright headless shell.
 
 ## v6 video: motion templates, "Every vibe, in motion" (28 Nov 2026)
 

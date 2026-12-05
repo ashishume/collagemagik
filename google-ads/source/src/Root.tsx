@@ -11,6 +11,8 @@ import { PanClip } from "./tools/PanClip";
 import { AdNeon, NEON_TOTAL } from "./motion/AdNeon";
 import { AdSunny, SUNNY_TOTAL } from "./motion/AdSunny";
 import { AdVibes, VIBES_TOTAL } from "./motion6/AdVibes";
+import { AdMove, MOVE_TOTAL } from "./v7/AdMove";
+import { Showcase } from "./photos/Showcase";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -30,6 +32,11 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Ad5Landscape" component={Ad5} durationInFrames={TOTAL5} fps={30} width={1920} height={1080} />
         <Composition id="Ad5Square" component={Ad5} durationInFrames={TOTAL5} fps={30} width={1080} height={1080} />
       </Folder>
+      <Folder name="Videos-v7">
+        <Composition id="MoveVertical" component={AdMove} durationInFrames={MOVE_TOTAL} fps={30} width={1080} height={1920} defaultProps={{ voice: true }} />
+        <Composition id="MoveLandscape" component={AdMove} durationInFrames={MOVE_TOTAL} fps={30} width={1920} height={1080} defaultProps={{ voice: true }} />
+        <Composition id="MoveSquare" component={AdMove} durationInFrames={MOVE_TOTAL} fps={30} width={1080} height={1080} defaultProps={{ voice: true }} />
+      </Folder>
       <Folder name="Motion-templates">
         <Composition id="MotionNeon" component={AdNeon} durationInFrames={NEON_TOTAL} fps={30} width={1080} height={1920} />
         <Composition id="MotionSunny" component={AdSunny} durationInFrames={SUNNY_TOTAL} fps={30} width={1080} height={1920} />
@@ -43,6 +50,22 @@ export const RemotionRoot: React.FC = () => {
                 key={`${theme}-${s.name}-${withText}`}
                 id={`asset-${theme}-${s.name.replace(/\./g, "-")}-${withText ? "text" : "clean"}`}
                 component={AdImage}
+                width={s.w}
+                height={s.h}
+                defaultProps={{ theme, withText, w: s.w, h: s.h }}
+              />
+            )),
+          ),
+        )}
+      </Folder>
+      <Folder name="Image-assets-v4">
+        {(["move", "mix"] as const).flatMap((theme) =>
+          ASSET_SIZES.flatMap((s) =>
+            [true, false].map((withText) => (
+              <Still
+                key={`${theme}-${s.name}-${withText}`}
+                id={`asset-${theme}-${s.name.replace(/\./g, "-")}-${withText ? "text" : "clean"}`}
+                component={Showcase}
                 width={s.w}
                 height={s.h}
                 defaultProps={{ theme, withText, w: s.w, h: s.h }}
