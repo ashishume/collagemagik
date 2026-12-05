@@ -364,6 +364,16 @@ extension Motion {
         return m
     }
 
+    /// The moment that best stands for the whole design: the last of its fullest scenes, once it is fully in.
+    /// `length` is the exported video's, in seconds.
+    func coverTime(length: Double) -> Double {
+        guard let k = scenes.indices.max(by: { (scenes[$0].slots.count, $0) < (scenes[$1].slots.count, $1) }) else { return 0 }
+        // late in the scene rather than the instant it settles, so slower arrivals are over too
+        let settled = settledTime(of: k)
+        let end = starts[k] + scenes[k].length - 0.1
+        return max(0, min(settled + max(0, end - settled) * 0.6, length - 0.1))
+    }
+
     /// The moment scene `k` is fully in: its transition and entrance over.
     func settledTime(of k: Int) -> Double {
         guard scenes.indices.contains(k) else { return 0 }

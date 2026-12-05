@@ -6,6 +6,7 @@ import UserMessagingPlatform
 /// Google AdMob, switched on in `AdsSwitch`:
 ///
 /// * A small banner above the bottom tool bar (`AdBannerSlot`), the same one on every tab, never over the collage or its tools.
+/// * Card-shaped native ads among the templates on the Collage, Carousel and Templates tabs (`NativeAdCard`).
 /// * One full-screen ad after an export finishes, **before** the result is shown, so it never interrupts editing.
 /// * At first launch: Google's consent message (UMP; in the EU/UK no ad is requested until the person has answered it), then
 ///   Apple's tracking question, then the SDK starts.
@@ -24,6 +25,9 @@ final class GoogleAdsManager: NSObject {
     private(set) var privacyOptionsRequired = false
 
     private var started = false
+    /// True from the moment an export finishes until its full-screen ad (and the note before it) is over.
+    /// Nothing else may pop up meanwhile.
+    var resultAdPending = false
     private var interstitial: InterstitialAd?
     private var loadingInterstitial = false
     private var dismissed: CheckedContinuation<Void, Never>?

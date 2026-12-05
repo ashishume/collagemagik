@@ -16,9 +16,13 @@ enum GoogleAdConfig {
     private static let liveBannerUnitID = "ca-app-pub-3743383597691737/1946228718"
     private static let liveInterstitialUnitID = "ca-app-pub-3743383597691737/3067738697"
 
+    /// The **Native advanced** unit for the ad cards among the templates (`NativeAdCard`).
+    private static let liveNativeUnitID = "ca-app-pub-3743383597691737/9831443233"
+
     // Google's public test units. Debug builds use them, so testing never clicks real ads (which can get an AdMob account suspended).
     private static let testBannerUnitID = "ca-app-pub-3940256099942544/2435281174"
     private static let testInterstitialUnitID = "ca-app-pub-3940256099942544/4411468910"
+    private static let testNativeUnitID = "ca-app-pub-3940256099942544/3986624511"
 
     static var bannerUnitID: String {
         #if DEBUG
@@ -35,6 +39,15 @@ enum GoogleAdConfig {
         return testInterstitialUnitID
         #else
         return liveInterstitialUnitID
+        #endif
+    }
+
+    static var nativeUnitID: String {
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["CM_LIVE_ADS"] == "1" { return liveNativeUnitID }
+        return testNativeUnitID
+        #else
+        return liveNativeUnitID
         #endif
     }
 

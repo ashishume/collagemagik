@@ -262,7 +262,7 @@ private struct LibraryDetail: View {
                 } else {
                     Group {
                         if entry.isVideo, let player {
-                            VideoPlayer(player: player)
+                            PosterVideoPlayer(player: player, url: url, posterTime: entry.posterTime)
                         } else if FileManager.default.fileExists(atPath: url.path) {
                             AsyncFileImage(url: url, maxSide: 460)
                         } else {

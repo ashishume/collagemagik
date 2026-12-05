@@ -127,7 +127,7 @@ struct AboutSheet: View {
                     } header: {
                         Text(String(localized: "Ads"))
                     } footer: {
-                        Text(String(localized: "A small banner sits above the tool bar, and one full-screen ad appears after you export. Ads never cover your collage while you edit."))
+                        Text(String(localized: "A small banner sits above the tool bar, and one full-screen ad appears after you export. Ads never cover your collage while you edit.") + "\n" + String(localized: "Ads also appear among the templates."))
                     }
                 } else if gads.privacyOptionsRequired {
                     Section {

@@ -137,15 +137,27 @@ struct TemplateCategoryChips: View {
 struct TemplateGrid: View {
     let list: [DesignTemplate]
     var pictures: [MediaItem] = []
+    /// Ad cards among the templates (the Templates tab only, never while editing).
+    var showsAds = false
     let pick: (DesignTemplate) -> Void
 
     var body: some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: 150, maximum: 240), spacing: 14)], spacing: 18) {
-            ForEach(list) { t in
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 150, maximum: 240), spacing: 14, alignment: .top)], spacing: 18) {
+            ForEach(Array(list.enumerated()), id: \.element.id) { i, t in
                 TemplateCard(template: t, pictures: pictures) { pick(t) }
+                // after the 3rd template, then every 11th, at most three; a very short list gets one at the end
+                if showsAds, let n = adNumber(after: i) {
+                    NativeAdCard(slot: "templates.\(n)")
+                }
             }
         }
         .padding(.horizontal, 16)
+    }
+
+    private func adNumber(after index: Int) -> Int? {
+        if list.count < 3 { return index == list.count - 1 ? 0 : nil }
+        guard index >= 2, (index - 2) % 11 == 0, (index - 2) / 11 < 3 else { return nil }
+        return (index - 2) / 11
     }
 }
 

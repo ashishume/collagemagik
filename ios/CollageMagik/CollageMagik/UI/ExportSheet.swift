@@ -80,10 +80,13 @@ final class ExportJob {
     /// comes a moment later, over the result.
     private func showAdAfterResult() {
         progress = 1
+        let ads = GoogleAdsManager.shared
+        ads.resultAdPending = true
         Task {
+            defer { ads.resultAdPending = false }
             try? await Task.sleep(for: .seconds(1.5))
             guard !Task.isCancelled else { return }
-            await GoogleAdsManager.shared.afterShowingExportResult()
+            await ads.afterShowingExportResult()
         }
     }
 }
@@ -225,9 +228,11 @@ struct ExportSheet: View {
         let size = dims
         let duration = isVideo ? store.totalDuration : 0
         let label = project.format.storageLabel
+        let posterTime = isVideo ? project.motion?.coverTime(length: duration) : nil
         Task {
             do {
-                try await library.add(file: url, isVideo: isVideo, width: size.w, height: size.h, duration: duration, formatLabel: label)
+                try await library.add(file: url, isVideo: isVideo, width: size.w, height: size.h, duration: duration, formatLabel: label,
+                                      posterTime: posterTime)
                 librarySave = .saved
             } catch {
                 librarySave = .failed(error.localizedDescription)
@@ -414,7 +419,7 @@ struct ExportSheet: View {
     private func done(_ url: URL, _ isVideo: Bool) -> some View {
         VStack(spacing: 14) {
             if isVideo, let resultPlayer {
-                VideoPlayer(player: resultPlayer)
+                PosterVideoPlayer(player: resultPlayer, url: url, posterTime: project.motion?.coverTime(length: store.totalDuration))
                     .aspectRatio(project.format.width / project.format.height, contentMode: .fit)
                     .frame(maxHeight: 340)
                     .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))

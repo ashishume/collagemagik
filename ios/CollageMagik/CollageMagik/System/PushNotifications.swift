@@ -42,6 +42,14 @@ final class PushNotifications: NSObject {
         Task {
             // let the export sheet settle first
             try? await Task.sleep(for: .seconds(1.4))
+            // Never on top of the full-screen ad or the note before it (the ad covering the export sheet is one of the
+            // ways this gets called): wait until that is over, and give the screen a moment.
+            if GoogleAdsManager.shared.resultAdPending {
+                while GoogleAdsManager.shared.resultAdPending { try? await Task.sleep(for: .milliseconds(300)) }
+                try? await Task.sleep(for: .seconds(1))
+            }
+            // the Pro page may have been opened from the note: ask another time
+            guard !ProStore.shared.showPaywall, !defaults.bool(forKey: askedKey) else { return }
             let status = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
             guard status == .notDetermined || status == .provisional else {
                 defaults.set(true, forKey: askedKey)

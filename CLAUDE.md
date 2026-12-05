@@ -110,7 +110,7 @@ Code is under `ios/CollageMagik/CollageMagik/`.
 
 ## Monetisation, ads and privacy
 
-- **Ads**: Google AdMob is on (`Ads/GoogleAdsManager.swift`): a banner above the dock and one interstitial after an
+- **Ads**: Google AdMob is on (`Ads/GoogleAdsManager.swift`): a banner above the dock, native ad cards among the templates and one interstitial after an
   export finishes. `Ads/AdsSwitch.swift` turns ads on or off. Debug builds use Google's test ad units.
 - **Launch order**: splash (~2.4 s) → Google UMP consent (EU/UK only, nothing requested before it is answered) → ATT
   tracking prompt → ad SDK and Firebase start. A one-time "Thank you" note precedes the first interstitial.

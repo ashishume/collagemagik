@@ -21,6 +21,8 @@ struct LibraryEntry: Codable, Identifiable, Hashable {
     let bytes: Int64
     /// Carousels: the slide pictures in order (`fileName` is the first one). Nil for a single collage.
     var slideFiles: [String]? = nil
+    /// Motion designs: the second that stands for the video (its first frame is nearly empty). Nil otherwise.
+    var posterTime: Double? = nil
 
     var isCarousel: Bool { slideFiles != nil }
     var slideCount: Int { slideFiles?.count ?? 1 }
@@ -44,7 +46,8 @@ enum LibraryDisk {
 
     /// Copies a finished export into the library and makes a small thumbnail for the grid.
     static func store(
-        file: URL, id: String, isVideo: Bool, width: Int, height: Int, duration: Double, formatLabel: String, createdAt: Date
+        file: URL, id: String, isVideo: Bool, width: Int, height: Int, duration: Double, formatLabel: String, createdAt: Date,
+        posterTime: Double? = nil
     ) async throws -> LibraryEntry {
         let fileName = "\(id).\(isVideo ? "mp4" : "png")"
         let thumbName = "\(id)-thumb.jpg"
@@ -52,14 +55,15 @@ enum LibraryDisk {
         let thumbDest = fileURL(thumbName)
         do {
             try FileManager.default.copyItem(at: file, to: dest)
-            guard let jpeg = await thumbnailJPEG(of: dest, isVideo: isVideo) else {
+            guard let jpeg = await thumbnailJPEG(of: dest, isVideo: isVideo, posterTime: posterTime) else {
                 throw ImportError(String(localized: "The collage couldn't be read back after saving."))
             }
             try jpeg.write(to: thumbDest, options: .atomic)
             let bytes = Int64((try? dest.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0)
             return LibraryEntry(
                 id: id, isVideo: isVideo, createdAt: createdAt, width: width, height: height,
-                duration: duration, formatLabel: formatLabel, fileName: fileName, thumbName: thumbName, bytes: bytes
+                duration: duration, formatLabel: formatLabel, fileName: fileName, thumbName: thumbName, bytes: bytes,
+                posterTime: posterTime
             )
         } catch {
             // Don't leave half-written files behind (a full disk is the usual reason).
@@ -96,10 +100,13 @@ enum LibraryDisk {
         }
     }
 
-    static func thumbnailJPEG(of url: URL, isVideo: Bool) async -> Data? {
+    static func thumbnailJPEG(of url: URL, isVideo: Bool, posterTime: Double? = nil) async -> Data? {
         let maxSide = 480
         var image: UIImage?
-        if isVideo {
+        if isVideo, let posterTime { image = await VideoPoster.image(of: url, at: posterTime, maxSide: maxSide) }
+        if image != nil {
+            // the chosen frame was read
+        } else if isVideo {
             let gen = AVAssetImageGenerator(asset: AVURLAsset(url: url))
             gen.appliesPreferredTrackTransform = true
             gen.maximumSize = CGSize(width: maxSide, height: maxSide)
@@ -146,13 +153,14 @@ final class LibraryStore {
 
     /// Keeps a copy of a finished export. The export itself stays where it is (it is still being shared or saved).
     @discardableResult
-    func add(file: URL, isVideo: Bool, width: Int, height: Int, duration: Double, formatLabel: String) async throws -> LibraryEntry {
+    func add(file: URL, isVideo: Bool, width: Int, height: Int, duration: Double, formatLabel: String,
+             posterTime: Double? = nil) async throws -> LibraryEntry {
         let id = UUID().uuidString
         let now = Date()
         let entry = try await Task.detached(priority: .utility) {
             try await LibraryDisk.store(
                 file: file, id: id, isVideo: isVideo, width: width, height: height,
-                duration: duration, formatLabel: formatLabel, createdAt: now
+                duration: duration, formatLabel: formatLabel, createdAt: now, posterTime: posterTime
             )
         }.value
         entries.insert(entry, at: 0)

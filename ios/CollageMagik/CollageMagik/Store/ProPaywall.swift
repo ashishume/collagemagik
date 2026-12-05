@@ -429,6 +429,7 @@ struct ProPaywallHost: ViewModifier {
         content.sheet(isPresented: Binding(get: { active && pro.showPaywall }, set: { if !$0 { pro.showPaywall = false } })) {
             ProPaywall()
                 .presentationDragIndicator(.visible)
+                .presentationSizing(.page) // iPad's default sheet is short and hid the Lifetime plan below the fold
         }
     }
 }

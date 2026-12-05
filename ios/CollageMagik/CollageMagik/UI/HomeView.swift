@@ -112,9 +112,13 @@ private struct KindHome: View {
                             sectionTitle(String(localized: "Motion templates"), action: (String(localized: "See all"), seeAllTemplates))
                             ScrollView(.horizontal, showsIndicators: false) {
                                 LazyHStack(alignment: .top, spacing: 14) {
-                                    ForEach(templates(for: mode, category: .motion)) { t in
+                                    let motion = templates(for: mode, category: .motion)
+                                    ForEach(motion) { t in
                                         TemplateCard(template: t, height: 150) { startDesign(store, mode: mode, template: t) }
                                             .frame(width: 140)
+                                        if t.id == motion.dropFirst().first?.id {
+                                            NativeAdCard(slot: "home.motion", height: 150, width: 140)
+                                        }
                                     }
                                 }
                                 .padding(.horizontal, 16)
@@ -126,9 +130,15 @@ private struct KindHome: View {
                         sectionTitle(String(localized: "Start from a template"), action: (String(localized: "See all"), seeAllTemplates))
                         ScrollView(.horizontal, showsIndicators: false) {
                             LazyHStack(alignment: .top, spacing: 14) {
-                                ForEach(templates(for: mode).filter { $0.motion == nil }.prefix(8)) { t in
+                                let still = Array(templates(for: mode).filter { $0.motion == nil }.prefix(8))
+                                ForEach(still) { t in
                                     TemplateCard(template: t, height: 150) { startDesign(store, mode: mode, template: t) }
                                         .frame(width: mode == .carousel ? 220 : 140)
+                                    // after the second card; the carousel's cards are wide, so after the first there
+                                    if t.id == still.dropFirst(mode == .carousel ? 0 : 1).first?.id {
+                                        NativeAdCard(slot: "home.\(mode == .carousel ? "carousel" : "collage")", height: 150,
+                                                     width: mode == .carousel ? 220 : 140)
+                                    }
                                 }
                             }
                             .padding(.horizontal, 16)
@@ -217,7 +227,7 @@ private struct TemplatesHome: View {
                     .pickerStyle(.segmented)
                     .padding(.horizontal, 16)
                     TemplateCategoryChips(mode: mode, category: $category)
-                    TemplateGrid(list: templates(for: mode, category: category)) { t in
+                    TemplateGrid(list: templates(for: mode, category: category), showsAds: true) { t in
                         startDesign(store, mode: t.mode, template: t)
                     }
                 }

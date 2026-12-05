@@ -1,6 +1,311 @@
 {
   "sourceLanguage" : "en-US",
   "strings" : {
+    "Ads also appear among the templates." : {
+      "comment" : "Machine translation draft; review in context before release.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تظهر الإعلانات أيضًا بين القوالب."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "টেমপ্লেটগুলোর মাঝেও বিজ্ঞাপন দেখা যায়।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "També apareixen anuncis entre les plantilles."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reklamy se zobrazují také mezi šablonami."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der vises også annoncer mellem skabelonerne."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Auch zwischen den Vorlagen erscheint Werbung."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Διαφημίσεις εμφανίζονται και ανάμεσα στα πρότυπα."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ads also appear among the templates."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ads also appear among the templates."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ads also appear among the templates."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ads also appear among the templates."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "También aparecen anuncios entre las plantillas."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "También aparecen anuncios entre las plantillas."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mainoksia näkyy myös mallipohjien välissä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Des publicités apparaissent aussi parmi les modèles."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Des publicités apparaissent aussi parmi les modèles."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ટેમ્પલેટ્સની વચ્ચે પણ જાહેરાતો દેખાય છે."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "מודעות מופיעות גם בין התבניות."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "टेम्पलेट के बीच भी विज्ञापन दिखते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oglasi se prikazuju i među predlošcima."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A sablonok között is megjelennek hirdetések."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Iklan juga muncul di antara templat."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gli annunci compaiono anche tra i modelli."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "テンプレートの間にも広告が表示されます。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ಟೆಂಪ್ಲೇಟ್‌ಗಳ ನಡುವೆಯೂ ಜಾಹೀರಾತುಗಳು ಕಾಣಿಸುತ್ತವೆ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "템플릿 사이에도 광고가 표시됩니다."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ടെംപ്ലേറ്റുകൾക്കിടയിലും പരസ്യങ്ങൾ കാണാം."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "टेम्पलेट्समध्येही जाहिराती दिसतात."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Iklan juga muncul di antara templat."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Det vises også annonser mellom malene."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Er staan ook advertenties tussen de sjablonen."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ଟେମ୍ପଲେଟ୍‌ଗୁଡ଼ିକ ମଧ୍ୟରେ ମଧ୍ୟ ବିଜ୍ଞାପନ ଦେଖାଯାଏ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ਟੈਂਪਲੇਟਾਂ ਦੇ ਵਿਚਕਾਰ ਵੀ ਇਸ਼ਤਿਹਾਰ ਦਿਖਾਈ ਦਿੰਦੇ ਹਨ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reklamy pojawiają się też między szablonami."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Anúncios também aparecem entre os modelos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Também surgem anúncios entre os modelos."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reclame apar și printre șabloane."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Реклама также показывается среди шаблонов."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reklamy sa zobrazujú aj medzi šablónami."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oglasi se prikazujejo tudi med predlogami."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Annonser visas även bland mallarna."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "டெம்ப்ளேட்டுகளுக்கு இடையிலும் விளம்பரங்கள் தோன்றும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "టెంప్లేట్‌ల మధ్య కూడా ప్రకటనలు కనిపిస్తాయి."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "โฆษณาจะแสดงอยู่ระหว่างเทมเพลตด้วย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Şablonların arasında da reklam gösterilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Реклама також з’являється серед шаблонів."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ٹیمپلیٹس کے درمیان بھی اشتہارات دکھائی دیتے ہیں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quảng cáo cũng xuất hiện giữa các mẫu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "模板之间也会显示广告。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "範本之間也會顯示廣告。"
+          }
+        }
+      }
+    },
     "  ·  %lld of %lld videos" : {
       "comment" : "Machine translation draft; review in context before release.\nMachine translation draft; review in context before release.\nMachine translation draft; review in context before release.",
       "localizations" : {

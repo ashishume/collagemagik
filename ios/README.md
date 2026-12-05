@@ -2,7 +2,7 @@
 
 Native SwiftUI port of the web app, built for iOS 26+ with Liquid Glass. Apple ID `6832640005`, bundle ID
 `com.axpo.collagemagik`. On the home screen and inside the app it is **Collage Magic** (renamed from "Insta Collage", since "Insta" is a term
-Meta treats as its brand). Current version: **1.0.7 (build 4)**.
+Meta treats as its brand). Current version: **1.0.7 (build 6)**.
 
 **App Store listing to set with the next version** (App Store Connect → the app → the new version → App Information):
 Name **Collage Magic**, Subtitle **Collage Maker & Editor**. The live listing still says "Insta Collage Maker & Editor" until
@@ -167,7 +167,8 @@ open by themselves while a picture is selected.
 
 ## Ads and Collage Magic Pro
 
-The app is free and shows **Google AdMob** ads (`Ads/GoogleAdsManager.swift`): a small banner above the bottom dock, and
+The app is free and shows **Google AdMob** ads (`Ads/GoogleAdsManager.swift`): a small banner above the editor's bottom dock, card-shaped
+native ads among the templates on the home tabs (`Ads/NativeAdCard.swift`), and
 one full-screen ad after an export finishes, before the result is shown. `Ads/AdsSwitch.swift` turns ads on or off. Debug builds use Google's test ad units. Meta's
 ads SDK (Audience Network) was removed; the Facebook SDK stays only to count installs for Meta campaigns
 (`Ads/MetaInstallTracking.swift`).
