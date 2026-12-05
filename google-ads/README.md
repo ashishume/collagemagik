@@ -22,6 +22,22 @@ google-ads/
         └── logos/            Square 1:1 and landscape 4:1 logos
 ```
 
+## v5 images: pastel, everyday moments (6 Dec 2026)
+
+A second look for the new ad group, unlike every earlier ad: pastel colours (mint, peach, butter), rounded type
+(Fredoka), handwritten notes (Caveat), washi tape, sparkles and doodled arrows. No travel photos: 20 new Unsplash
+photos of friends and parties, food and cafés, pets, and family and weddings in `source/public/moments/` (credits and
+licence in `credits.json`; hands, backs and distant figures were preferred over recognisable faces).
+
+- **Images** `photos/v5/image-assets/`, three designs in `source/src/photos/Pastel.tsx`, each in 1.91:1, 1:1, 4:5 and
+  9:16, with and without text (24 files):
+  - `scrapbook`: taped photo prints of a party on grid paper, the birthday cake one marked as a playing video.
+    "Your best moments, one collage."
+  - `roll`: a camera roll with five photos picked, turning into a finished collage with two videos.
+    "From camera roll to collage."
+  - `moments`: four pastel tiles (Friends, Food, Pets, Family), a small collage in each. "A collage for every moment."
+- Render with `node scripts/render-photos.mjs v5 asset-scrapbook` (or `asset-roll`, `asset-moments`) from `source/`.
+
 ## v7 video + v4 images: "Made to move", the whole app (5 Dec 2026)
 
 For a **new ad group** next to the current creatives. Earlier ads each showed one feature; these show the whole app

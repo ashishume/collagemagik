@@ -202,6 +202,15 @@ Tools that worked from the cloud session: Windsor.ai (Google Ads reads; `update_
 `set_campaign_language_targeting` for the changes above), the ElevenLabs connector (speech generation; downloads need
 the content host reachable). Windsor cannot edit App campaign assets: use the Google Ads website.
 
+### Update 6 Dec 2026
+
+- **Ad group 3 created** in `collage-maker` (status Eligible) with 5 headlines (Your Best Moments, One Collage ·
+  Collages With Playing Videos · 70+ Motion Templates · A Collage for Every Moment · Collage Magic: Collage Maker)
+  and 5 descriptions (the 12-photos/videos, motion template, "Friends, food, pets, family: 66 layouts…", carousel
+  and "Free on iPhone and iPad…" lines). **No images or videos yet**: the owner adds them.
+- New pastel images for it: `photos/v5/image-assets/` (24 files, see `README.md` → "v5 images").
+- The campaign showed **Enabled / Eligible** on 6 Dec, not paused as recorded above. Not changed by Claude.
+
 ## Phase 3
 
 Not started. Wait for ~10 `collage_saved` a day.

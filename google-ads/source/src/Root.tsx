@@ -13,6 +13,7 @@ import { AdSunny, SUNNY_TOTAL } from "./motion/AdSunny";
 import { AdVibes, VIBES_TOTAL } from "./motion6/AdVibes";
 import { AdMove, MOVE_TOTAL } from "./v7/AdMove";
 import { Showcase } from "./photos/Showcase";
+import { Pastel } from "./photos/Pastel";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -69,6 +70,22 @@ export const RemotionRoot: React.FC = () => {
                 width={s.w}
                 height={s.h}
                 defaultProps={{ theme, withText, w: s.w, h: s.h }}
+              />
+            )),
+          ),
+        )}
+      </Folder>
+      <Folder name="Image-assets-v5">
+        {(["scrapbook", "roll", "moments"] as const).flatMap((design) =>
+          ASSET_SIZES.flatMap((s) =>
+            [true, false].map((withText) => (
+              <Still
+                key={`${design}-${s.name}-${withText}`}
+                id={`asset-${design}-${s.name.replace(/\./g, "-")}-${withText ? "text" : "clean"}`}
+                component={Pastel}
+                width={s.w}
+                height={s.h}
+                defaultProps={{ design, withText, w: s.w, h: s.h }}
               />
             )),
           ),
