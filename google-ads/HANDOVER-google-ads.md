@@ -1,6 +1,6 @@
 # Handover: CollageMagik Google Ads optimisation
 
-Status as of **5 December 2026**. This work is for **CollageMagik only** (iOS collage app). Do not change the Axpo
+Status as of **5 December 2026, evening** (cloud session handed back to a local session). This work is for **CollageMagik only** (iOS collage app). Do not change the Axpo
 Fitness campaign (`axpofit`) or any other app's campaigns.
 
 ## Ground rules from the owner
@@ -77,35 +77,130 @@ Not done:
 
 ## Phase 2 status
 
-Done (5 Dec, via Windsor):
-- `collage-maker` geo targeting set to **US (2840), UK (2826), Canada (2124), Australia (2036)** only — the owner's choice.
-- Daily budget lowered **₹2,000 → ₹1,000**.
-- Bidding left at **Maximize conversions with no target** (owner chose to set a target once real costs are known;
-  a ₹30 target was judged too low for these markets).
-- Campaign is still **PAUSED**.
+### Campaign `collage-maker` as of 5 Dec 2026 (read back from Google Ads)
 
-Done (5 Dec, via Windsor, owner approved):
-- Location matching changed from "presence or interest" to **presence** only (people actually in the four countries).
-- Language targeting set to **English** (it was unset, i.e. every language).
-- Not possible on an App install campaign: age, gender, interest or network targeting (Google's AI picks the
-  audience). Last 30 days before the change, 85% of spend went to Display on mobile; Search cost about the same per
-  first open (₹27.7 vs ₹28.8).
-- New creatives for a second ad group are ready: `output/v7/` video and `photos/v4/` images (see `README.md`). They
-  have to be added in the Google Ads website (Windsor cannot add App campaign assets).
+| Setting | Value |
+|---|---|
+| Type | App campaign for installs, Apple App Store, app `6832640005` |
+| Status | **PAUSED** (owner: keep paused until 1.0.7 is live and the new ad group is in) |
+| Start / end | 13 Nov 2026 / none |
+| Budget | **₹1,000/day**, standard delivery (was ₹2,000) |
+| Bidding | Maximize conversions, goal `OPTIMIZE_INSTALLS_WITHOUT_TARGET_INSTALL_COST`, no target CPA |
+| Conversion counted | one action, `conversionActions/7901187750` (should be first_open; check its name in Goals) |
+| Countries | US (2840), UK (2826), Canada (2124), Australia (2036) |
+| Location matching | **PRESENCE** (changed 5 Dec from presence-or-interest) |
+| Language | **English** (`languageConstants/1000`, set 5 Dec; was unset = all languages) |
+| Devices | mobile, tablet, desktop, no bid modifiers (an iOS app only serves on iPhone/iPad) |
+| Ad schedule, age, gender, interests, audience lists, excluded locations | none |
 
-Not done:
-- **Creatives.** Owner must approve before anything is generated. Existing material in this folder:
-  - `photos/v3/image-assets/`: 24 English images (trip, features, carousel scenes) in 1.91:1, 4:5, 1:1, 9:16, with and
-    without text — usable for the App campaign.
-  - `photos/v3/logos/`: square and 4:1 logos.
-  - `html5/` and `photos/v3/display-banners/`: for Display campaigns, not App campaigns.
-  - Videos v1–v6 are **not on disk** (removed from git); they can be re-rendered from `source/` (Remotion, see
-    `README.md`) or may still be in the Google Ads asset library.
-  - The owner's last question was whether to use existing creatives or plan new ones first. Unanswered.
-- Review the campaign's current assets in Google Ads (Campaign → Ads & assets), remove any that say "Insta Collage"
-  (Meta treats "Insta" as its brand), add the v3 images and 5 headlines / 5 descriptions in English.
-- Turn the campaign on only when the owner says so (ideally after 1.0.7 is live, so the traffic is measured).
-- After 1–2 weeks of data in these markets, set a realistic Target CPA.
+Ad groups (both ENABLED):
+- **Ad group 1** (`199073745261`): 20 images, 9 YouTube videos, 1 HTML5 bundle. Headlines: Photo Collage Maker ·
+  Generate Motion templates · Love, Party & Travel Templates · Resize Any Photo Cell · Seamless Carousel Posts.
+  Descriptions are **out of date**: "35 layouts" (now 66) and "up to 9 photos" (now 12, up to 3 of them videos). Many
+  of its older images and videos say "CollageMagik".
+- **Ad group 2** (`202589080055`): 5 YouTube videos, **no images**. Headlines: Free Collage Maker & Editor · Collage
+  Photos & Videos · Videos That Play in Collages · Seamless Swipe Carousels · Make Collages in Seconds. One description
+  says "up to 9 photos or clips".
+
+Last 30 days before the pause: 85% of spend on Display (CONTENT) mobile, ₹28.8 per conversion; Search ₹27.7;
+YouTube almost nothing (₹6).
+
+### What the owner decided on 5 Dec
+
+- Targeting: presence only + English only (done). Kept all four countries (did not narrow to US + UK).
+- Keep the campaign paused for now.
+- Interests: **not possible** on an App install campaign (no age, gender, interest or network targeting; Google's AI
+  picks the audience; only Customer Match lists, which we don't have). Windsor can't add interests anywhere. Offered:
+  a separate **Demand Gen** campaign (interests, custom search segments, age) built in the Google Ads website, as a
+  later step if install quality stays low. Owner has not decided.
+- A new ad group does not add spend: the ₹1,000/day budget is shared by all ad groups; Google moves budget toward
+  whichever ad group and assets bring installs cheapest. Suggested pausing Ad group 1 for 1–2 weeks so the new ads get
+  a fair test (not decided).
+
+### New creatives for **Ad group 3** (ready, not uploaded)
+
+See `README.md` → "v7 video + v4 images". Owner asked for ads that cover the whole app, not just collages.
+
+- Video "Made to move" (~21 s), `output/v7/collagemagik-made-to-move-{vertical-9x16-1080x1920,
+  square-1x1-1080x1080,landscape-16x9-1920x1080}.mp4`, **with voiceover**. `-music` variants have no voice. Videos are
+  git-ignored: re-render locally (see below). Google Ads takes videos only as YouTube links: upload each (unlisted).
+- Images `photos/v4/image-assets/collagemagik-{move,mix}-*.jpg`: 16 new picture-first images (4 sizes × with/without
+  text × 2 designs). Also in `photos/v4/`: the v3 trip/carousel/features designs and both logos re-rendered as
+  "Collage Magic".
+- Proposed text (lengths checked: headlines ≤ 30, descriptions ≤ 90). Not yet approved by the owner:
+  - Headlines: `Photos + Videos, Made to Move` · `70+ Motion Templates` · `Collages With Playing Videos` ·
+    `Seamless Swipe Carousels` · `Collage Magic: Collage Maker`
+  - Descriptions:
+    - `Pick a motion template, drop in photos and videos, and watch your post come alive.`
+    - `Mix up to 12 photos and videos in one collage. Clips play right next to your photos.`
+    - `Carousels whose pictures flow across every slide, up to 20 slides. Keep them swiping.`
+    - `66 layouts, captions, music and HD or 4K export. Ready for Reels, Stories and TikTok.`
+    - `Free on iPhone and iPad. No account, no sign-up. Your photos stay on your device.`
+  - Facts behind them (from `ios/`): 66 layouts, 12 cells with at most 3 videos, carousels up to 20 slides/photos,
+    73 motion templates in `Model/Templates.swift`.
+
+### Licensing: check before the ads run
+
+- **Voiceover**: made on the ElevenLabs account connected to Claude, which is on the **Free plan** (no commercial
+  licence). Upgrade that account to Starter (~$5/month) before running the ad; check whether ElevenLabs' terms cover
+  a take made before the upgrade, or regenerate it on the paid plan (~280 credits, voice "Kristen - Natural Upbeat",
+  `dfeOmy6Uay63tNhyO99j`, model eleven_v4, script in `source/voiceover-script-v7.md`). A regenerated take needs new
+  word timings in `source/src/data/v7-words.json` (ElevenLabs returns them with the generation).
+- **Music** (`source/public/audio/music.mp3`, used in every ad): licence for paid ads never confirmed.
+
+### To do (in order)
+
+1. Owner approves or edits the Ad group 3 text above.
+2. Settle the voiceover and music licences.
+3. Upload the three v7 videos to YouTube (unlisted).
+4. Google Ads website → `collage-maker` → new **Ad group 3** with the 3 YouTube links, the 16 v4 move/mix images,
+   the 5 headlines and 5 descriptions. Optionally add the v4 images to Ad group 2 (it has none).
+5. Fix the old copy: in Ad groups 1 and 2 replace "35 layouts" and "up to 9 photos"; remove assets that say
+   "CollageMagik" or "Insta Collage". Decide whether to pause Ad group 1 during the test.
+6. Release app 1.0.7 (see Phase 1), confirm `collage_saved` and `in_app_purchase` in Analytics, import them in Google
+   Ads as secondary conversions.
+7. Turn the campaign on **only when the owner says so**. After 1–2 weeks set a realistic Target CPA.
+8. Optional: Demand Gen campaign with interests (owner to decide; adds budget unless the ₹1,000 is split).
+
+## Moving to a local session
+
+The cloud session's work is all on branch **`main-im7yqg`** (GitHub repo `ashishume/collagemagik`; the old name
+`-collagemagik` redirects). Commits: `b480673` (v7 video, v4 images, render-script options, this file), `94182d3`
+(targeting notes), `d7e5504` (owner pushed `vo-move-v7.mp3`), and this handover update.
+
+On the Mac (`/Users/ashish-mac/Github/Axpo-Apps/collagemagik-web`):
+
+```bash
+git fetch origin main-im7yqg
+git switch main-im7yqg            # or merge it into main when happy
+cd google-ads/source
+npm ci                            # first time
+bash scripts/render-videos.sh v7 Move collagemagik-made-to-move    # all three sizes, with voice
+PROPS='{"voice":false}' bash scripts/render-videos.sh v7 Move collagemagik-made-to-move-music   # without voice
+node scripts/render-photos.mjs v4 asset-move     # images (also asset-mix, asset-trip, logo-, ...)
+node scripts/preview-frames.mjs MoveVertical 40,120,250,410,600 out/preview 0.4   # quick look at frames
+npx remotion studio               # edit/preview src/v7/AdMove.tsx interactively
+```
+
+Local renders need no browser or proxy settings. `REMOTION_BROWSER` and the Chrome wrapper in `README.md` were only
+for the cloud container (its network blocked Google Fonts for Remotion's Chrome and blocked
+`elevenlabsusercontent.com`).
+
+Where things are:
+
+| What | Where |
+|---|---|
+| v7 ad code | `source/src/v7/AdMove.tsx` (compositions `MoveVertical`, `MoveSquare`, `MoveLandscape` in `src/Root.tsx`) |
+| Voiceover | `source/public/audio/vo-move-v7.mp3` (19.96 s), script `source/voiceover-script-v7.md`, timings `source/src/data/v7-words.json` |
+| New image designs | `source/src/photos/Showcase.tsx` (`Image-assets-v4` folder in Studio) |
+| App name in all ads | `APP_NAME` in `source/src/ad/theme.ts` = "Collage Magic" (also `NAME` in `src/motion/kit.tsx`) |
+| Rendered images | `photos/v4/` (committed) |
+| Rendered videos | `output/v7/` (git-ignored, render locally) |
+| ElevenLabs flow | `yVy6Guampqm6H8DtkR8S` (take `WCMuVPRY3knQC4FX64ju` is the one used) |
+
+Tools that worked from the cloud session: Windsor.ai (Google Ads reads; `update_campaign_settings` and
+`set_campaign_language_targeting` for the changes above), the ElevenLabs connector (speech generation; downloads need
+the content host reachable). Windsor cannot edit App campaign assets: use the Google Ads website.
 
 ## Phase 3
 
