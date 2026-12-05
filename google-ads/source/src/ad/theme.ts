@@ -22,7 +22,7 @@ export const C = {
 };
 
 /** The app's name everywhere in the ads (renamed from "Insta Collage": Meta treats "Insta" as its brand term). */
-export const APP_NAME = "CollageMagik";
+export const APP_NAME = "Collage Magic";
 export const APP_SUBTITLE = "Collage Maker & Editor";
 
 /** The "air" easing: a quick lift that settles very softly. Used for almost every entrance. */

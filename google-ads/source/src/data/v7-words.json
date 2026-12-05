@@ -1,0 +1,310 @@
+[
+ {
+  "text": "Photos?",
+  "startMs": 160,
+  "endMs": 800,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Videos?",
+  "startMs": 960,
+  "endMs": 1680,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Use",
+  "startMs": 1840,
+  "endMs": 2080,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "both!",
+  "startMs": 2160,
+  "endMs": 2840,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Pick",
+  "startMs": 3040,
+  "endMs": 3220,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "a",
+  "startMs": 3280,
+  "endMs": 3460,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "motion",
+  "startMs": 3360,
+  "endMs": 3680,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "template",
+  "startMs": 3760,
+  "endMs": 4480,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "drop",
+  "startMs": 4640,
+  "endMs": 4820,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "in",
+  "startMs": 4840,
+  "endMs": 5020,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "your",
+  "startMs": 4960,
+  "endMs": 5140,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "photos",
+  "startMs": 5280,
+  "endMs": 5460,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "and",
+  "startMs": 5520,
+  "endMs": 5700,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "videos",
+  "startMs": 5880,
+  "endMs": 6400,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "and",
+  "startMs": 6480,
+  "endMs": 6660,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "watch",
+  "startMs": 6720,
+  "endMs": 6960,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "it",
+  "startMs": 7040,
+  "endMs": 7220,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "come",
+  "startMs": 7200,
+  "endMs": 7380,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "alive.",
+  "startMs": 7440,
+  "endMs": 8560,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Make",
+  "startMs": 8640,
+  "endMs": 8820,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "collages",
+  "startMs": 8920,
+  "endMs": 9440,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "where",
+  "startMs": 9520,
+  "endMs": 9700,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "clips",
+  "startMs": 9760,
+  "endMs": 10080,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "play",
+  "startMs": 10240,
+  "endMs": 10420,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "right",
+  "startMs": 10480,
+  "endMs": 10660,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "next",
+  "startMs": 10720,
+  "endMs": 10960,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "to",
+  "startMs": 11000,
+  "endMs": 11180,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "your",
+  "startMs": 11120,
+  "endMs": 11300,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "photos",
+  "startMs": 11280,
+  "endMs": 12160,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "or",
+  "startMs": 12240,
+  "endMs": 12420,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "carousels",
+  "startMs": 12400,
+  "endMs": 13040,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "that",
+  "startMs": 13120,
+  "endMs": 13300,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "flow",
+  "startMs": 13400,
+  "endMs": 13580,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "across",
+  "startMs": 13640,
+  "endMs": 14080,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "every",
+  "startMs": 14160,
+  "endMs": 14480,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "slide.",
+  "startMs": 14560,
+  "endMs": 15440,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Collage Magic.",
+  "startMs": 15707,
+  "endMs": 17120,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Your",
+  "startMs": 17200,
+  "endMs": 17380,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "photos",
+  "startMs": 17440,
+  "endMs": 17760,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "and",
+  "startMs": 17840,
+  "endMs": 18020,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "videos,",
+  "startMs": 18200,
+  "endMs": 18800,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "made",
+  "startMs": 18880,
+  "endMs": 19120,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "to",
+  "startMs": 19160,
+  "endMs": 19340,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "move.",
+  "startMs": 19360,
+  "endMs": 20000,
+  "timestampMs": null,
+  "confidence": 1
+ }
+]

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Renders the vertical and landscape ads into ../output/<version>/ and normalises loudness to -14 LUFS (social video
 # standard) with a two-pass loudnorm, so the ad isn't quieter than the videos around it.
+# PROPS='{"voice":false}' passes input props; REMOTION_BROWSER picks the Chrome binary.
 # Usage (from google-ads/source): bash scripts/render-videos.sh v1 [composition prefix] [file stem]
 #   v4: bash scripts/render-videos.sh v4 Ad4 collagemagik-editor-ad
 set -euo pipefail
@@ -14,7 +15,8 @@ render() { # composition id, file name
   local id="$1" name="$2"
   # REUSE_RAW=1 skips re-rendering when out/raw already has this video (only re-runs the loudness pass)
   if [[ "${REUSE_RAW:-0}" != "1" || ! -f "out/raw/$name.mp4" ]]; then
-    npx remotion render "$id" "out/raw/$name.mp4" --codec=h264 --crf=18 --audio-bitrate=320k --log=error
+    npx remotion render "$id" "out/raw/$name.mp4" --codec=h264 --crf=18 --audio-bitrate=320k --log=error \
+      ${REMOTION_BROWSER:+--browser-executable="$REMOTION_BROWSER"} ${PROPS:+--props="$PROPS"}
   fi
   # pass 1: measure
   local stats
